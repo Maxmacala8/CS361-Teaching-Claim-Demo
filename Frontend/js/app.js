@@ -2,7 +2,10 @@
 const API = window.APP_CONFIG.apiBase; // ค่าจาก js/config.js (สร้างได้จาก infra/deploy.sh)
 
 const $ = (id) => document.getElementById(id);
-const baht = (n) => Number(n).toLocaleString("th-TH") + " บาท";
+// จัดรูปตัวเลข/วันที่ทุกจุดผ่านฟังก์ชันกลาง: บังคับเลขอารบิก (nu-latn) เช่น 1,234
+const fmtNum = (n, opts) => Number(n).toLocaleString("th-TH-u-nu-latn", opts);
+const fmtDateTime = (d) => new Date(d).toLocaleString("th-TH-u-nu-latn");
+const baht = (n) => fmtNum(n) + " บาท";
 const escapeHtml = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -201,7 +204,7 @@ function claimRow(c) {
 
   return `<tr>
     <td>${c.claimId.slice(0, 8)}</td><td>${escapeHtml(c.claimantName)}</td><td>${escapeHtml(c.typeName)}</td>
-    <td>${escapeHtml(c.course)}</td><td>${escapeHtml(c.term)}</td><td>${c.hours}</td>
+    <td>${escapeHtml(c.course)}</td><td>${escapeHtml(c.term)}</td><td>${fmtNum(c.hours)}</td>
     <td class="rate">${baht(c.amount)}</td>
     <td><span class="status ${c.status}">${STATUS[c.status] || c.status}</span></td>
     <td>${fileLinks}</td><td>${actions || "-"}</td></tr>`;
