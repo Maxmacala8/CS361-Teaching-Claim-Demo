@@ -406,6 +406,40 @@ $("fTerm")?.addEventListener("change", loadClaims);
 $("fType")?.addEventListener("change", loadClaims);
 $("fStatus")?.addEventListener("change", loadClaims);
 
+// ---------- Modal (<dialog> + showModal แบบเดียวกับ histDlg) ----------
+// ปิดได้ 3 ทาง: ปุ่ม [data-close], Esc (dialog ทำให้เอง), คลิกพื้นหลัง
+// ตอนเปิดย้าย focus เข้า modal ตอนปิดคืน focus ให้ element ที่เปิด / ล็อก scroll ด้วย CSS body:has(dialog[open])
+const dialogOpener = new WeakMap();
+
+function openDialog(id, opener) {
+  const dlg = $(id);
+  if (!dlg || dlg.open) return;
+  dialogOpener.set(dlg, opener || document.activeElement);
+  dlg.showModal();
+  (dlg.querySelector("[autofocus]") || dlg.querySelector("[data-close]") || dlg).focus();
+}
+
+document.querySelectorAll("dialog.sheet-dlg").forEach((dlg) => {
+  dlg.addEventListener("click", (e) => {
+    // dialog ไม่มี padding (อยู่ที่ .dlg-inner) คลิกโดนตัว dialog เอง = คลิกพื้นหลัง
+    if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+  });
+  dlg.addEventListener("close", () => {
+    const el = dialogOpener.get(dlg);
+    dialogOpener.delete(dlg);
+    if (el && el.isConnected && typeof el.focus === "function") el.focus();
+  });
+});
+
+// ลิงก์/ปุ่มที่มี data-dialog เปิด modal แทนการเลื่อนหน้า (เช่น แท็บ "ขั้นตอน")
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-dialog]");
+  if (!trigger) return;
+  e.preventDefault();
+  openDialog(trigger.dataset.dialog, trigger);
+});
+if (location.hash === "#process") openDialog("processDlg");
+
 // ---------- บัญชีรับเงินของฉัน (ระบบเก็บเฉพาะเลขแบบปกปิด) ----------
 function showMyBank(b) {
   $("bankCurrent").textContent = b && b.registered

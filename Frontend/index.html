@@ -30,7 +30,7 @@
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="#rates">อัตรา</a>
       <a href="#rules">เกณฑ์</a>
-      <a href="#process">ขั้นตอน</a>
+      <a href="#process" data-dialog="processDlg" aria-haspopup="dialog">ขั้นตอน</a>
       <a href="#documents">เอกสาร</a>
     </nav>
     <div id="userBox"></div>
@@ -292,8 +292,30 @@
     </div>
   </section>
 
-  <section id="process" class="section wrap">
-    <h2>ขั้นตอนกระบวนการเบิกจ่าย</h2>
+  <section id="documents" class="section wrap">
+    <h2>เอกสารหลักฐานที่ต้องจัดเตรียม</h2>
+    <p class="section-lede">เอกสารประกอบสำคัญสำหรับการยื่นเรื่องเบิกจ่ายเงินค่าตอบแทน</p>
+    <div class="table-card">
+      <table>
+        <tbody>
+          <tr><td class="bullet">●</td><td><strong>แบบฟอร์มคำขอเบิกเงินค่าตอบแทน</strong> (ระบุรายวิชา, วันที่, ช่วงเวลา และจำนวนชั่วโมง)</td></tr>
+          <tr><td class="bullet">●</td><td><strong>ตารางสอน / ตารางการปฏิบัติงาน</strong> ที่ได้รับอนุมัติจากคณะหรือหน่วยงานต้นสังกัด</td></tr>
+          <tr><td class="bullet">●</td><td><strong>บันทึกเวลาปฏิบัติงาน / ใบลงเวลาสอน</strong> (ระบุเวลาเริ่ม-สิ้นสุดชัดเจน)</td></tr>
+          <tr><td class="bullet">●</td><td><strong>หนังสือเชิญ / คำสั่งแต่งตั้ง</strong> (กรณีผู้บรรยายพิเศษ หรืออาจารย์ที่เดินทางมาปฏิบัติงาน)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- ขั้นตอนกระบวนการเบิกจ่าย: เปิดจากแท็บ "ขั้นตอน" บนแถบเมนู -->
+<dialog id="processDlg" class="sheet-dlg" role="dialog" aria-modal="true" aria-labelledby="processTitle">
+  <div class="dlg-inner">
+    <div class="dlg-head">
+      <h3 id="processTitle">ขั้นตอนกระบวนการเบิกจ่าย</h3>
+      <button type="button" class="dlg-close" data-close aria-label="ปิด">&times;</button>
+    </div>
     <p class="section-lede">ภาพรวมลำดับขั้นตอนตั้งแต่เริ่มปฏิบัติงานจนถึงการเบิกจ่ายงบประมาณ</p>
     <ol class="process-list">
       <li>
@@ -325,24 +347,8 @@
         </div>
       </li>
     </ol>
-  </section>
-
-  <section id="documents" class="section wrap">
-    <h2>เอกสารหลักฐานที่ต้องจัดเตรียม</h2>
-    <p class="section-lede">เอกสารประกอบสำคัญสำหรับการยื่นเรื่องเบิกจ่ายเงินค่าตอบแทน</p>
-    <div class="table-card">
-      <table>
-        <tbody>
-          <tr><td class="bullet">●</td><td><strong>แบบฟอร์มคำขอเบิกเงินค่าตอบแทน</strong> (ระบุรายวิชา, วันที่, ช่วงเวลา และจำนวนชั่วโมง)</td></tr>
-          <tr><td class="bullet">●</td><td><strong>ตารางสอน / ตารางการปฏิบัติงาน</strong> ที่ได้รับอนุมัติจากคณะหรือหน่วยงานต้นสังกัด</td></tr>
-          <tr><td class="bullet">●</td><td><strong>บันทึกเวลาปฏิบัติงาน / ใบลงเวลาสอน</strong> (ระบุเวลาเริ่ม-สิ้นสุดชัดเจน)</td></tr>
-          <tr><td class="bullet">●</td><td><strong>หนังสือเชิญ / คำสั่งแต่งตั้ง</strong> (กรณีผู้บรรยายพิเศษ หรืออาจารย์ที่เดินทางมาปฏิบัติงาน)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-</main>
+  </div>
+</dialog>
 
 <dialog id="histDlg">
   <h3>ประวัติการดำเนินการ</h3>
