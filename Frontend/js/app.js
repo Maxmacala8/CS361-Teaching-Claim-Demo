@@ -1,5 +1,5 @@
 // ใส่ Invoke URL ของ API Gateway
-const API = "https://6n0mb8bvze.execute-api.us-east-1.amazonaws.com";
+const API = window.APP_CONFIG.apiBase; // ค่าจาก js/config.js (สร้างได้จาก infra/deploy.sh)
 
 const $ = (id) => document.getElementById(id);
 const baht = (n) => Number(n).toLocaleString("th-TH") + " บาท";

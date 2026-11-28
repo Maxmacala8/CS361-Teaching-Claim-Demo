@@ -1,0 +1,291 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  CS361 กลุ่ม 13 - ระบบเบิกค่าตอบแทนการสอน (V5 Infrastructure as Code)
+  สร้างทั้งระบบใหม่ได้จากไฟล์นี้: Cognito + API Gateway HTTP API + Lambda + DynamoDB + S3
+  ชื่อทุก resource ขึ้นต้นด้วยชื่อ stack จึง deploy ซ้ำหลายชุดในบัญชีเดียวกันได้ไม่ชนกัน
+
+Parameters:
+  LabRoleArn:
+    Type: String
+    Description: ARN ของ LabRole (Learner Lab สร้าง IAM role เองไม่ได้ ต้องใช้ role นี้)
+  AllowedOrigins:
+    Type: CommaDelimitedList
+    Default: "*"
+    Description: Origin ที่อนุญาตให้เรียก API และอัปโหลดไฟล์ (V7 จะจำกัดเหลือเฉพาะโดเมนเว็บ)
+  CallbackUrls:
+    Type: CommaDelimitedList
+    Default: "https://maxmacala8.github.io/CS361-Teaching-Claim-Demo/Frontend/index.html,http://127.0.0.1:5500/CS361-Teaching-Claim-Demo/Frontend/index.html,http://127.0.0.1:5500/Frontend/index.html,http://localhost:5500/Frontend/index.html"
+    Description: URL หน้าเว็บที่ Cognito ส่งกลับหลังล็อกอิน/ออกจากระบบ (ต้องตรงทุกตัวอักษร)
+  EnablePasswordAuth:
+    Type: String
+    Default: "true"
+    AllowedValues: ["true", "false"]
+    Description: เปิด USER_PASSWORD_AUTH ให้ smoke test / load test ขอ token ได้โดยไม่ผ่านหน้าเว็บ
+
+Conditions:
+  PasswordAuth: !Equals [!Ref EnablePasswordAuth, "true"]
+
+Globals:
+  Function:
+    Runtime: nodejs24.x
+    Timeout: 10
+    MemorySize: 128
+    Architectures: [x86_64]
+
+Resources:
+  # ---------------- DynamoDB (on-demand: จ่ายตามใช้ ไม่มีค่าใช้จ่ายตอนว่าง) ----------------
+  ClaimsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-Claims"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: claimId, AttributeType: S }
+        - { AttributeName: term, AttributeType: S }
+      KeySchema:
+        - { AttributeName: claimId, KeyType: HASH }
+      GlobalSecondaryIndexes:
+        - IndexName: term-index
+          KeySchema:
+            - { AttributeName: term, KeyType: HASH }
+          Projection: { ProjectionType: ALL }
+
+  ClaimHistoryTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-ClaimHistory"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: claimId, AttributeType: S }
+        - { AttributeName: at, AttributeType: S }
+      KeySchema:
+        - { AttributeName: claimId, KeyType: HASH }
+        - { AttributeName: at, KeyType: RANGE }
+
+  CompensationTypesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-CompensationTypes"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: typeId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: typeId, KeyType: HASH }
+
+  TermsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-Terms"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: termId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: termId, KeyType: HASH }
+
+  BankAccountsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-BankAccounts"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: userSub, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userSub, KeyType: HASH }
+
+  CoursesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-Courses"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: courseId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: courseId, KeyType: HASH }
+
+  AssistantHoursTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-AssistantHours"
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: recordId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: recordId, KeyType: HASH }
+
+  # ---------------- S3 ไฟล์แนบ (private, เข้าถึงผ่าน presigned URL เท่านั้น) ----------------
+  FilesBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Sub "${AWS::StackName}-files-${AWS::AccountId}"
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: { SSEAlgorithm: AES256 }
+      CorsConfiguration:
+        CorsRules:
+          - AllowedHeaders: ["*"]
+            AllowedMethods: [PUT, POST, GET, HEAD]
+            AllowedOrigins: !Ref AllowedOrigins
+            MaxAge: 3000
+
+  # ---------------- Cognito ----------------
+  UserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "${AWS::StackName}-users"
+      AliasAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      UsernameConfiguration: { CaseSensitive: false }
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: false }
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireUppercase: true
+          RequireLowercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          TemporaryPasswordValidityDays: 7
+      Schema:
+        - { Name: email, AttributeDataType: String, Required: true, Mutable: true }
+        - { Name: name, AttributeDataType: String, Required: true, Mutable: true }
+
+  UserPoolDomain:
+    Type: AWS::Cognito::UserPoolDomain
+    Properties:
+      UserPoolId: !Ref UserPool
+      Domain: !Sub "${AWS::StackName}-${AWS::AccountId}"
+      ManagedLoginVersion: 1 # Hosted UI แบบเดิม ไม่ต้องตั้ง branding เพิ่ม
+
+  UserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: claim-web
+      UserPoolId: !Ref UserPool
+      GenerateSecret: false # เว็บ static เก็บ secret ไม่ได้ จึงใช้ PKCE แทน
+      AllowedOAuthFlowsUserPoolClient: true
+      AllowedOAuthFlows: [code]
+      AllowedOAuthScopes: [email, openid, profile]
+      SupportedIdentityProviders: [COGNITO]
+      CallbackURLs: !Ref CallbackUrls
+      LogoutURLs: !Ref CallbackUrls
+      PreventUserExistenceErrors: ENABLED
+      ExplicitAuthFlows: !If
+        - PasswordAuth
+        - [ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH, ALLOW_USER_PASSWORD_AUTH]
+        - [ALLOW_REFRESH_TOKEN_AUTH, ALLOW_USER_SRP_AUTH]
+
+  GroupTeacher:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: Teacher, Description: อาจารย์ผู้สอน ยื่นคำขอเบิก }
+  GroupTA:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: TA, Description: ผู้ช่วยสอน ยื่นคำขอเบิก }
+  GroupOfficer:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: Officer, Description: เจ้าหน้าที่ตรวจเอกสาร }
+  GroupApprover:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: Approver, Description: ผู้อนุมัติ }
+  GroupAdministrators:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: Administrators, Description: การเงิน/ผู้ดูแลระบบ }
+  GroupStaff:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: Staff, Description: เจ้าหน้าที่ทั่วไป }
+  GroupStudent:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties: { UserPoolId: !Ref UserPool, GroupName: Student, Description: นักศึกษา (ไม่มีสิทธิ์เบิก) }
+
+  # ---------------- API Gateway HTTP API + JWT authorizer ----------------
+  ClaimHttpApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      Name: !Sub "${AWS::StackName}-api"
+      Auth:
+        DefaultAuthorizer: CognitoJwt
+        Authorizers:
+          CognitoJwt:
+            IdentitySource: $request.header.Authorization
+            JwtConfiguration:
+              issuer: !Sub "https://cognito-idp.${AWS::Region}.amazonaws.com/${UserPool}"
+              audience:
+                - !Ref UserPoolClient
+      CorsConfiguration:
+        AllowOrigins: !Ref AllowedOrigins
+        AllowHeaders: [content-type, authorization]
+        AllowMethods: [GET, POST, OPTIONS, DELETE]
+        MaxAge: 600
+
+  # ---------------- Lambda ----------------
+  ClaimApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AWS::StackName}-claim-api"
+      RetentionInDays: 14
+
+  ClaimApiFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: ClaimApiLogs
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-claim-api"
+      CodeUri: ../backend/
+      Handler: index.handler
+      Role: !Ref LabRoleArn
+      Environment:
+        Variables:
+          CLAIMS_TABLE: !Ref ClaimsTable
+          HISTORY_TABLE: !Ref ClaimHistoryTable
+          TYPES_TABLE: !Ref CompensationTypesTable
+          TERMS_TABLE: !Ref TermsTable
+          BANK_TABLE: !Ref BankAccountsTable
+          COURSES_TABLE: !Ref CoursesTable
+          ASSIST_TABLE: !Ref AssistantHoursTable
+          BUCKET: !Ref FilesBucket
+          USER_POOL_ID: !Ref UserPool
+      Events:
+        # public (ไม่ต้องล็อกอิน): ข้อมูลอ้างอิงที่ไม่ใช่ข้อมูลส่วนตัว
+        GetTypes:     { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /types, Auth: { Authorizer: NONE } } }
+        GetTerms:     { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /terms, Auth: { Authorizer: NONE } } }
+        # ต้องมี JWT ทุก route ด้านล่าง (DefaultAuthorizer)
+        ListClaims:   { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /claims } }
+        SaveClaim:    { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /claims } }
+        DeleteClaim:  { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: DELETE, Path: /claims } }
+        ClaimAction:  { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: "/claims/{claimId}/action" } }
+        ClaimHistory: { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: "/claims/{claimId}/history" } }
+        UploadUrl:    { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /get-upload-url } }
+        SlipUploadUrl: { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /get-slip-upload-url } }
+        DownloadUrl:  { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /get-download-url } }
+        GetMyBank:    { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /me/bank } }
+        SaveMyBank:   { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /me/bank } }
+        CourseSummary: { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: "/courses/{id}/summary" } }
+        ListAssist:   { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /assistant-hours } }
+        AssistAction: { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: "/assistant-hours/{id}/action" } }
+        AdminReset:   { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /admin/reset } }
+
+Outputs:
+  ApiUrl:
+    Description: API base URL (copy into Frontend/js/config.js)
+    Value: !Sub "https://${ClaimHttpApi}.execute-api.${AWS::Region}.amazonaws.com"
+  UserPoolId:
+    Value: !Ref UserPool
+  UserPoolClientId:
+    Value: !Ref UserPoolClient
+  CognitoDomain:
+    Value: !Sub "https://${UserPoolDomain}.auth.${AWS::Region}.amazoncognito.com"
+  FilesBucketName:
+    Value: !Ref FilesBucket
+  FunctionName:
+    Value: !Ref ClaimApiFunction
+  ClaimsTableName:
+    Value: !Ref ClaimsTable
+  TypesTableName:
+    Value: !Ref CompensationTypesTable
+  TermsTableName:
+    Value: !Ref TermsTable
+  HistoryTableName:
+    Value: !Ref ClaimHistoryTable

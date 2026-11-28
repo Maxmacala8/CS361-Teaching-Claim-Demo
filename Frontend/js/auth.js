@@ -1,7 +1,7 @@
 // ตั้งค่าจาก Cognito (User Pool > App integration)
 const AUTH = {
-  domain: "https://cs361-claim-g13.auth.us-east-1.amazoncognito.com",
-  clientId: "5qljmkmpa1o4kb0sl1c1u129fa",
+  domain: window.APP_CONFIG.cognitoDomain, // ค่าจาก js/config.js
+  clientId: window.APP_CONFIG.clientId,
   redirect: location.origin + location.pathname, // ต้องตรงกับ Callback URL ใน App client (ต้องเป็น HTTPS)
 };
 

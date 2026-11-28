@@ -1,0 +1,5 @@
+[
+  {"typeId": "T-UG", "name": "ค่าสอนพิเศษ ปริญญาตรี", "rate": 400, "unit": "ชั่วโมง", "roles": ["อาจารย์", "TA"], "maxHoursPerDay": 8, "effectiveFrom": "2008-01-01", "requiredDocs": ["แบบฟอร์มคำขอเบิก", "ตารางสอน", "ใบลงเวลาสอน"]},
+  {"typeId": "T-GRAD", "name": "ค่าสอนพิเศษ บัณฑิตศึกษา", "rate": 540, "unit": "ชั่วโมง", "roles": ["อาจารย์"], "maxHoursPerDay": 8, "effectiveFrom": "2008-01-01", "requiredDocs": ["แบบฟอร์มคำขอเบิก", "ตารางสอน", "ใบลงเวลาสอน"]},
+  {"typeId": "T-EXT", "name": "อาจารย์พิเศษภายนอก", "rate": 800, "unit": "ชั่วโมง", "roles": ["อาจารย์"], "maxHoursPerDay": 8, "effectiveFrom": "2008-01-01", "requiredDocs": ["แบบฟอร์มคำขอเบิก", "หนังสือเชิญ/คำสั่งแต่งตั้ง", "ใบลงเวลาสอน"]}
+]

@@ -55,3 +55,11 @@ Link Host(S3) : http://forhostteaching-claim-demo.s3-website-us-east-1.amazonaws
 Link Host(S3)ใหม่ : https://maxmacala8.github.io/CS361-Teaching-Claim-Demo/Frontend/index.html 
 
 Link สำหรับเข้าทั่วไป : https://maxmacala8.github.io/CS361-Teaching-Claim-Demo/Frontend/index.html
+
+## V5: Infrastructure as Code
+สร้างระบบทั้งชุดใหม่ได้จากโค้ดด้วย AWS SAM ดูวิธีใช้ที่ [README-IaC.md](README-IaC.md)
+```bash
+bash infra/deploy.sh claim-v5-test      # สร้าง/อัปเดต stack
+bash infra/smoke-test.sh claim-v5-test  # ทดสอบ 13 ข้อ
+bash infra/destroy.sh claim-v5-test     # ลบทิ้ง
+```
