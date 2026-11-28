@@ -206,6 +206,13 @@
 
   document.addEventListener("auth-ready", () => { try { renderGreeting(); schedule(); } catch (e) { console.warn("ui.js:", e); } });
 
+  document.addEventListener("profile-updated", (e) => {   // app.js ส่งอีเวนต์นี้หลังโหลด/บันทึกชื่อที่แสดง
+    try {
+      const name = e.detail && e.detail.displayName;
+      if (name) setText("dashName", name); else renderGreeting();
+    } catch (err) { console.warn("ui.js:", err); }
+  });
+
   document.addEventListener("bank-updated", (e) => {      // app.js ส่งอีเวนต์นี้หลังโหลด/บันทึกบัญชี
     try {
       const b = e.detail;

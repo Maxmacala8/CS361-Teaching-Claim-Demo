@@ -537,6 +537,18 @@ $("btnSaveProfile").addEventListener("click", async () => {
   }
 });
 
+// ชื่อที่แสดงบนแถบด้านบน + แถบแจ้งเตือนถ้ายังไม่ได้ตั้งชื่อ (ใช้ textContent ไม่ใส่ HTML)
+document.addEventListener("profile-updated", (e) => {
+  const name = (e.detail && e.detail.displayName) || "";
+  $("profileBanner").hidden = !ME || !!name;
+  const label = document.querySelector("#userBox .user-email");
+  if (label && ME) {
+    label.textContent = name || ME.email || "";
+    label.title = name ? `${name} (${ME.email || ""})` : ME.email || "";
+  }
+});
+document.addEventListener("auth-ready", () => { if (ME) loadMyProfile(); });
+
 // เปิดการตั้งค่า (ปุ่มเฟือง / เมนู "บัญชีรับเงิน") แล้วโหลดข้อมูลล่าสุดทุกครั้ง
 onDialogOpen.settingsDlg = () => {
   $("profileMsg").textContent = "";

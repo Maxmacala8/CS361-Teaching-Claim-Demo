@@ -39,6 +39,12 @@
 
 <main id="main">
 
+  <!-- แสดงเมื่อล็อกอินแล้วแต่ยังไม่ได้ตั้งชื่อที่แสดง (app.js) -->
+  <div id="profileBanner" class="profile-banner" role="status" hidden>
+    <span>ยังไม่ได้ตั้งชื่อที่แสดง คอลัมน์ "ผู้ขอ" จะแสดงอีเมลแทนชื่อ</span>
+    <button type="button" class="btn small" data-dialog="settingsDlg" aria-haspopup="dialog">ตั้งชื่อที่แสดงในการตั้งค่า</button>
+  </div>
+
   <section class="hero wrap" id="intro">
     <p class="eyebrow">ประกาศและระเบียบที่เกี่ยวข้องของศูนย์ลำปาง</p>
     <h1>หลักเกณฑ์และอัตราการจ่ายเงินค่าตอบแทนการสอน</h1>

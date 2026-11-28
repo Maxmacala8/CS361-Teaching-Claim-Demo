@@ -13,6 +13,7 @@
 //   GET    /claims/{id}/history        ประวัติ
 //   GET    /terms                      สาธารณะ (ตาราง Terms)
 //   GET    /me/bank  POST /me/bank      บัญชีรับเงินของฉัน (เก็บเฉพาะเลขปกปิด)
+//   GET    /me/profile  POST /me/profile  ชื่อที่แสดง (displayName) เก็บในตาราง BankAccounts
 //   GET    /courses/{id}/summary       สรุปชั่วโมงตามรอบ (เจ้าของวิชา / เจ้าหน้าที่)
 //   GET    /assistant-hours            ชั่วโมงนักศึกษาช่วยงาน
 //   POST   /assistant-hours/{id}/action CONFIRM / VERIFY / ISSUE_DOC / RECEIVE_EVIDENCE
@@ -29,6 +30,7 @@ import {
   GetCommand,
   PutCommand,
   DeleteCommand,
+  UpdateCommand,
   TransactWriteCommand,
 } from "@aws-sdk/lib-dynamodb";
 import { CognitoIdentityProviderClient, ListUsersCommand } from "@aws-sdk/client-cognito-identity-provider";
@@ -303,6 +305,8 @@ async function saveClaim(event, user) {
 
   // 5) คำนวณยอดที่เซิร์ฟเวอร์
   const amount = Number(t.rate) * hours;
+  // ชื่อผู้ขอ: ชื่อที่แสดงที่ตั้งไว้ในการตั้งค่า ถ้าไม่มีใช้ชื่อจาก token (ไม่เชื่อ claimantName จาก body)
+  const claimantName = (await getDisplayName(user.sub)) || user.name;
   const now = new Date().toISOString();
   const claimId = existing ? existing.claimId : randomUUID();
 
@@ -311,7 +315,7 @@ async function saveClaim(event, user) {
     claimId,
     ownerSub: user.sub,
     status: b.status,
-    claimantName: user.name,
+    claimantName,
     role,
     typeId: t.typeId,
     typeName: t.name,
@@ -497,7 +501,8 @@ async function getDownloadUrl(event, user) {
 // ---------- บัญชีรับเงิน (เก็บเฉพาะเลขปกปิด ไม่เก็บเลขเต็ม) ----------
 async function getBank(sub) {
   const it = (await db.send(new GetCommand({ TableName: BANK_TABLE, Key: { userSub: sub } }))).Item;
-  return it ? { bankCode: it.bankCode, accountMask: it.accountMask, accountName: it.accountName } : null;
+  // item อาจมีแค่ displayName (ตั้งชื่อแล้วแต่ยังไม่บันทึกบัญชี) ถือว่ายังไม่มีบัญชี
+  return it && it.accountMask ? { bankCode: it.bankCode, accountMask: it.accountMask, accountName: it.accountName } : null;
 }
 
 async function getMyBank(user) {
@@ -514,12 +519,76 @@ async function saveMyBank(event, user) {
   if (!bankCode || !accountName) throw new HttpError(400, "กรุณากรอกธนาคารและชื่อบัญชี");
   if (digits.length < 10 || digits.length > 12) throw new HttpError(400, "เลขบัญชีต้องเป็นตัวเลข 10-12 หลัก");
   const accountMask = `xxx-x-x${digits.slice(-5, -1)}-x`;
-  await db.send(new PutCommand({
+  // Update เฉพาะ field บัญชี (ไม่ใช้ Put ทับ item เพื่อไม่ให้ displayName หาย)
+  await db.send(new UpdateCommand({
     TableName: BANK_TABLE,
-    Item: { userSub: user.sub, bankCode, accountMask, accountName, updatedAt: new Date().toISOString() },
+    Key: { userSub: user.sub },
+    UpdateExpression: "SET bankCode = :c, accountMask = :m, accountName = :n, updatedAt = :at",
+    ExpressionAttributeValues: { ":c": bankCode, ":m": accountMask, ":n": accountName, ":at": new Date().toISOString() },
   }));
   await audit("BANK#" + user.sub, user, "BANK_UPDATE"); // ไม่เก็บเลขใน log
   return { registered: true, bankCode, accountMask, accountName };
+}
+
+// ---------- ชื่อที่แสดง (displayName: attribute ในตาราง BankAccounts PK userSub) ----------
+const NAME_MIN = 2;
+const NAME_MAX = 60;
+
+async function getDisplayName(sub) {
+  const it = (await db.send(new GetCommand({
+    TableName: BANK_TABLE, Key: { userSub: sub }, ProjectionExpression: "displayName",
+  }))).Item;
+  return it && typeof it.displayName === "string" ? it.displayName : "";
+}
+
+function validateDisplayName(v) {
+  if (typeof v !== "string") throw new HttpError(400, "ชื่อที่แสดงไม่ถูกต้อง");
+  const name = v.trim();
+  const len = [...name].length; // นับตาม code point
+  if (len < NAME_MIN || len > NAME_MAX)
+    throw new HttpError(400, `ชื่อที่แสดงต้องยาว ${NAME_MIN}–${NAME_MAX} ตัวอักษร`);
+  if (/[<>]/.test(name) || /\p{Cc}/u.test(name))
+    throw new HttpError(400, "ชื่อที่แสดงห้ามมีอักขระ < > หรืออักขระควบคุม");
+  return name;
+}
+
+async function getMyProfile(user) {
+  return { displayName: await getDisplayName(user.sub) };
+}
+
+async function saveMyProfile(event, user) {
+  const displayName = validateDisplayName(parseBody(event).displayName);
+  // Update เฉพาะ displayName (ไม่ใช้ Put ทับ item เพื่อไม่ให้ข้อมูลบัญชีหาย)
+  await db.send(new UpdateCommand({
+    TableName: BANK_TABLE,
+    Key: { userSub: user.sub },
+    UpdateExpression: "SET displayName = :n, profileUpdatedAt = :at",
+    ExpressionAttributeValues: { ":n": displayName, ":at": new Date().toISOString() },
+  }));
+
+  // คำขอของตัวเองที่ยังแก้ไขได้ (DRAFT/RETURNED) ใช้ชื่อใหม่
+  // คำขอที่ยื่นแล้วคงชื่อตอนยื่นไว้ เพื่อให้เอกสารตรงกับตอนยื่น
+  const mine = (await queryClaims()).filter(
+    (c) => c.ownerSub === user.sub && EDITABLE.includes(c.status) && c.claimantName !== displayName
+  );
+  let updatedClaims = 0;
+  for (const c of mine) {
+    try {
+      await db.send(new UpdateCommand({
+        TableName: CLAIMS_TABLE,
+        Key: { claimId: c.claimId },
+        UpdateExpression: "SET claimantName = :n",
+        ConditionExpression: "ownerSub = :o AND (#s = :d OR #s = :r)", // ถูกยื่นไประหว่างนี้ = ไม่แตะ
+        ExpressionAttributeNames: { "#s": "status" },
+        ExpressionAttributeValues: { ":n": displayName, ":o": user.sub, ":d": "DRAFT", ":r": "RETURNED" },
+      }));
+      updatedClaims++;
+    } catch (e) {
+      if (e.name !== "ConditionalCheckFailedException") throw e;
+    }
+  }
+  await audit("PROFILE#" + user.sub, user, "PROFILE_UPDATE");
+  return { displayName, updatedClaims };
 }
 
 // ---------- รายวิชา: สรุปชั่วโมงตามรอบ (12 = จ่ายแล้ว + รอจ่าย + ยังไม่ยื่น) ----------
@@ -752,6 +821,10 @@ export const handler = async (event) => {
     if (/\/me\/bank\/?$/.test(path)) {
       if (method === "GET") return json(200, await getMyBank(user));
       if (method === "POST") return json(200, await saveMyBank(event, user));
+    }
+    if (/\/me\/profile\/?$/.test(path)) {
+      if (method === "GET") return json(200, await getMyProfile(user));
+      if (method === "POST") return json(200, await saveMyProfile(event, user));
     }
     const cs = path.match(/\/courses\/([^/]+)\/summary\/?$/);
     if (cs && method === "GET") return json(200, await courseSummary(user, decodeURIComponent(cs[1]), event.queryStringParameters || {}));

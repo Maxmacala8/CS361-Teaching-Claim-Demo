@@ -262,6 +262,8 @@ Resources:
         DownloadUrl:  { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /get-download-url } }
         GetMyBank:    { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /me/bank } }
         SaveMyBank:   { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /me/bank } }
+        GetMyProfile:  { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /me/profile } }
+        SaveMyProfile: { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: /me/profile } }
         CourseSummary: { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: "/courses/{id}/summary" } }
         ListAssist:   { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: GET, Path: /assistant-hours } }
         AssistAction: { Type: HttpApi, Properties: { ApiId: !Ref ClaimHttpApi, Method: POST, Path: "/assistant-hours/{id}/action" } }

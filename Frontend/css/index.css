@@ -456,6 +456,13 @@ dialog.sheet-dlg {
 .dlg-close:hover { background: #f1ecea; }
 #processDlg .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* แถบแจ้งเตือนให้ตั้งชื่อที่แสดง */
+.profile-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  width: min(1176px, calc(100% - 64px)); margin: 16px auto 0; padding: 10px 10px 10px 20px;
+  background: #fdeee4; border-radius: var(--r-l); font-size: 14px; color: #5b4a43;
+}
+
 /* การตั้งค่า */
 dialog.settings-dlg { width: min(640px, calc(100vw - 32px)); }
 .settings-part { margin-top: 16px; padding: 22px; background: var(--paper); border-radius: var(--r-l); }
@@ -610,6 +617,7 @@ dialog.settings-dlg { width: min(640px, calc(100vw - 32px)); }
   #processDlg .process-list { grid-template-columns: minmax(0, 1fr); }
   .dlg-inner { padding: 20px 16px; }
   .settings-part { padding: 18px 14px; }
+  .profile-banner { width: calc(100% - 24px); padding: 10px 12px 10px 16px; }
   .user-chip { display: none; }
 }
 
