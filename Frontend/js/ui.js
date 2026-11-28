@@ -212,7 +212,7 @@
       const ok = !!(b && b.registered);
       setText("dashBankCode", ok ? b.bankCode : "ยังไม่ได้บันทึกบัญชีรับเงิน");
       setText("dashBankMask", ok ? b.accountMask : "—");
-      setText("dashBankName", ok ? b.accountName : "เพิ่มบัญชีได้ที่เมนู บัญชีรับเงิน");
+      setText("dashBankName", ok ? b.accountName : "เพิ่มบัญชีได้ที่ การตั้งค่า");
     } catch (err) { console.warn("ui.js:", err); }
   });
 

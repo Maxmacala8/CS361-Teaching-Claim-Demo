@@ -410,10 +410,12 @@ $("fStatus")?.addEventListener("change", loadClaims);
 // ปิดได้ 3 ทาง: ปุ่ม [data-close], Esc (dialog ทำให้เอง), คลิกพื้นหลัง
 // ตอนเปิดย้าย focus เข้า modal ตอนปิดคืน focus ให้ element ที่เปิด / ล็อก scroll ด้วย CSS body:has(dialog[open])
 const dialogOpener = new WeakMap();
+const onDialogOpen = {}; // id → ฟังก์ชันที่ต้องเรียกก่อนเปิด (เช่น โหลดข้อมูลการตั้งค่าใหม่)
 
 function openDialog(id, opener) {
   const dlg = $(id);
   if (!dlg || dlg.open) return;
+  if (onDialogOpen[id]) onDialogOpen[id]();
   dialogOpener.set(dlg, opener || document.activeElement);
   dlg.showModal();
   (dlg.querySelector("[autofocus]") || dlg.querySelector("[data-close]") || dlg).focus();
@@ -485,6 +487,63 @@ $("btnSaveBank").addEventListener("click", async () => {
 });
 
 document.addEventListener("auth-ready", () => { if (ME) loadMyBank(); });
+
+// ---------- การตั้งค่า: ชื่อที่แสดง (displayName) ----------
+const NAME_MIN = 2, NAME_MAX = 60;
+let MY_PROFILE = null;
+
+function applyProfile(p) {
+  MY_PROFILE = { displayName: (p && p.displayName) || "" };
+  $("displayName").value = MY_PROFILE.displayName;
+  document.dispatchEvent(new CustomEvent("profile-updated", { detail: MY_PROFILE }));
+}
+
+async function loadMyProfile() {
+  if (!ME) return;
+  try {
+    applyProfile(await api("/me/profile"));
+  } catch (e) {
+    $("profileMsg").className = "msg err";
+    $("profileMsg").textContent = "โหลดชื่อที่แสดงไม่ได้: " + e.message;
+  }
+}
+
+$("btnSaveProfile").addEventListener("click", async () => {
+  const msg = $("profileMsg");
+  const btn = $("btnSaveProfile");
+  const name = $("displayName").value.trim();
+  msg.className = "msg";
+  const len = [...name].length;
+  if (len < NAME_MIN || len > NAME_MAX) { // ตรวจความยาวเบื้องต้น ส่วนอักขระต้องห้าม server ตรวจและตอบ 400
+    msg.textContent = `ชื่อที่แสดงต้องยาว ${NAME_MIN}–${NAME_MAX} ตัวอักษร`;
+    msg.classList.add("err");
+    return;
+  }
+  msg.textContent = "กำลังบันทึก...";
+  btn.disabled = true;
+  try {
+    const saved = await api("/me/profile", { method: "POST", body: JSON.stringify({ displayName: name }) });
+    applyProfile(saved);
+    msg.textContent = saved.updatedClaims
+      ? `บันทึกชื่อแล้ว และอัปเดตชื่อในคำขอที่ยังแก้ไขได้ ${fmtNum(saved.updatedClaims)} รายการ`
+      : "บันทึกชื่อแล้ว";
+    msg.classList.add("ok");
+    if (typeof loadClaims === "function") loadClaims();
+  } catch (e) {
+    msg.textContent = e.message;
+    msg.classList.add("err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// เปิดการตั้งค่า (ปุ่มเฟือง / เมนู "บัญชีรับเงิน") แล้วโหลดข้อมูลล่าสุดทุกครั้ง
+onDialogOpen.settingsDlg = () => {
+  $("profileMsg").textContent = "";
+  $("bankMsg").textContent = "";
+  loadMyProfile();
+  loadMyBank();
+};
 
 //filter try
 let filterMasters = {

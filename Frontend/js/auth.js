@@ -69,6 +69,9 @@ function applyRoles() {
          <span class="user-email" title="${escAttr(ME.email)}">${escAttr(ME.email)}</span>
          <span class="user-role">${escAttr(ME.groups.join(", ") || "ไม่มีกลุ่ม")}</span>
        </div>
+       <button type="button" class="icon-btn gear-btn" data-dialog="settingsDlg" aria-haspopup="dialog" aria-label="การตั้งค่า" title="การตั้งค่า">
+         <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="8" stroke-width="3.2" stroke-dasharray="3.14 3.14"/><circle cx="12" cy="12" r="5.6" stroke-width="2"/><circle cx="12" cy="12" r="2" stroke-width="2"/></svg>
+       </button>
        <button class="btn ghost small" onclick="logout()">ออกจากระบบ</button>`
     : `<button class="btn small" onclick="login()">เข้าสู่ระบบ</button>`;
 }

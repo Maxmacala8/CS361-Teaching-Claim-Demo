@@ -456,6 +456,14 @@ dialog.sheet-dlg {
 .dlg-close:hover { background: #f1ecea; }
 #processDlg .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
+/* การตั้งค่า */
+dialog.settings-dlg { width: min(640px, calc(100vw - 32px)); }
+.settings-part { margin-top: 16px; padding: 22px; background: var(--paper); border-radius: var(--r-l); }
+.settings-part h4 { margin-bottom: 4px; font-size: 17px; font-weight: 600; }
+.settings-part .section-lede { margin-bottom: 14px; font-size: 13.5px; }
+.gear-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--ink); }
+.gear-btn svg { width: 20px; height: 20px; }
+
 #histBody { max-height: 55vh; margin: 0 0 20px; padding: 0; overflow-y: auto; list-style: none; }
 #histBody li { padding: 8px 0 12px 16px; border-left: 3px solid #e8a27c; font-size: 14px; }
 #histBody small { color: var(--muted); }
@@ -586,7 +594,7 @@ dialog.sheet-dlg {
 }
 
 @media (max-width: 640px) {
-  :root { --header-h: 124px; }
+  :root { --header-h: 132px; }
   .site-header { padding: 10px 0 8px; }
   .wrap { padding: 0 16px; }
   .hero { padding: 40px 16px 24px; }
@@ -601,6 +609,7 @@ dialog.sheet-dlg {
   .process-list { grid-template-columns: 1fr; }
   #processDlg .process-list { grid-template-columns: minmax(0, 1fr); }
   .dlg-inner { padding: 20px 16px; }
+  .settings-part { padding: 18px 14px; }
   .user-chip { display: none; }
 }
 
