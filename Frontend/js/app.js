@@ -1,8 +1,11 @@
 // ใส่ Invoke URL ของ API Gateway
-const API = "https://6n0mb8bvze.execute-api.us-east-1.amazonaws.com";
+const API = window.APP_CONFIG.apiBase; // ค่าจาก js/config.js (สร้างได้จาก infra/deploy.sh)
 
 const $ = (id) => document.getElementById(id);
-const baht = (n) => Number(n).toLocaleString("th-TH") + " บาท";
+// จัดรูปตัวเลข/วันที่ทุกจุดผ่านฟังก์ชันกลาง: บังคับเลขอารบิก (nu-latn) เช่น 1,234
+const fmtNum = (n, opts) => Number(n).toLocaleString("th-TH-u-nu-latn", opts);
+const fmtDateTime = (d) => new Date(d).toLocaleString("th-TH-u-nu-latn");
+const baht = (n) => fmtNum(n) + " บาท";
 const escapeHtml = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -201,7 +204,7 @@ function claimRow(c) {
 
   return `<tr>
     <td>${c.claimId.slice(0, 8)}</td><td>${escapeHtml(c.claimantName)}</td><td>${escapeHtml(c.typeName)}</td>
-    <td>${escapeHtml(c.course)}</td><td>${escapeHtml(c.term)}</td><td>${c.hours}</td>
+    <td>${escapeHtml(c.course)}</td><td>${escapeHtml(c.term)}</td><td>${fmtNum(c.hours)}</td>
     <td class="rate">${baht(c.amount)}</td>
     <td><span class="status ${c.status}">${STATUS[c.status] || c.status}</span></td>
     <td>${fileLinks}</td><td>${actions || "-"}</td></tr>`;
@@ -403,6 +406,42 @@ $("fTerm")?.addEventListener("change", loadClaims);
 $("fType")?.addEventListener("change", loadClaims);
 $("fStatus")?.addEventListener("change", loadClaims);
 
+// ---------- Modal (<dialog> + showModal แบบเดียวกับ histDlg) ----------
+// ปิดได้ 3 ทาง: ปุ่ม [data-close], Esc (dialog ทำให้เอง), คลิกพื้นหลัง
+// ตอนเปิดย้าย focus เข้า modal ตอนปิดคืน focus ให้ element ที่เปิด / ล็อก scroll ด้วย CSS body:has(dialog[open])
+const dialogOpener = new WeakMap();
+const onDialogOpen = {}; // id → ฟังก์ชันที่ต้องเรียกก่อนเปิด (เช่น โหลดข้อมูลการตั้งค่าใหม่)
+
+function openDialog(id, opener) {
+  const dlg = $(id);
+  if (!dlg || dlg.open) return;
+  if (onDialogOpen[id]) onDialogOpen[id]();
+  dialogOpener.set(dlg, opener || document.activeElement);
+  dlg.showModal();
+  (dlg.querySelector("[autofocus]") || dlg.querySelector("[data-close]") || dlg).focus();
+}
+
+document.querySelectorAll("dialog.sheet-dlg").forEach((dlg) => {
+  dlg.addEventListener("click", (e) => {
+    // dialog ไม่มี padding (อยู่ที่ .dlg-inner) คลิกโดนตัว dialog เอง = คลิกพื้นหลัง
+    if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+  });
+  dlg.addEventListener("close", () => {
+    const el = dialogOpener.get(dlg);
+    dialogOpener.delete(dlg);
+    if (el && el.isConnected && typeof el.focus === "function") el.focus();
+  });
+});
+
+// ลิงก์/ปุ่มที่มี data-dialog เปิด modal แทนการเลื่อนหน้า (เช่น แท็บ "ขั้นตอน")
+document.addEventListener("click", (e) => {
+  const trigger = e.target.closest("[data-dialog]");
+  if (!trigger) return;
+  e.preventDefault();
+  openDialog(trigger.dataset.dialog, trigger);
+});
+if (location.hash === "#process") openDialog("processDlg");
+
 // ---------- บัญชีรับเงินของฉัน (ระบบเก็บเฉพาะเลขแบบปกปิด) ----------
 function showMyBank(b) {
   $("bankCurrent").textContent = b && b.registered
@@ -448,6 +487,75 @@ $("btnSaveBank").addEventListener("click", async () => {
 });
 
 document.addEventListener("auth-ready", () => { if (ME) loadMyBank(); });
+
+// ---------- การตั้งค่า: ชื่อที่แสดง (displayName) ----------
+const NAME_MIN = 2, NAME_MAX = 60;
+let MY_PROFILE = null;
+
+function applyProfile(p) {
+  MY_PROFILE = { displayName: (p && p.displayName) || "" };
+  $("displayName").value = MY_PROFILE.displayName;
+  document.dispatchEvent(new CustomEvent("profile-updated", { detail: MY_PROFILE }));
+}
+
+async function loadMyProfile() {
+  if (!ME) return;
+  try {
+    applyProfile(await api("/me/profile"));
+  } catch (e) {
+    $("profileMsg").className = "msg err";
+    $("profileMsg").textContent = "โหลดชื่อที่แสดงไม่ได้: " + e.message;
+  }
+}
+
+$("btnSaveProfile").addEventListener("click", async () => {
+  const msg = $("profileMsg");
+  const btn = $("btnSaveProfile");
+  const name = $("displayName").value.trim();
+  msg.className = "msg";
+  const len = [...name].length;
+  if (len < NAME_MIN || len > NAME_MAX) { // ตรวจความยาวเบื้องต้น ส่วนอักขระต้องห้าม server ตรวจและตอบ 400
+    msg.textContent = `ชื่อที่แสดงต้องยาว ${NAME_MIN}–${NAME_MAX} ตัวอักษร`;
+    msg.classList.add("err");
+    return;
+  }
+  msg.textContent = "กำลังบันทึก...";
+  btn.disabled = true;
+  try {
+    const saved = await api("/me/profile", { method: "POST", body: JSON.stringify({ displayName: name }) });
+    applyProfile(saved);
+    msg.textContent = saved.updatedClaims
+      ? `บันทึกชื่อแล้ว และอัปเดตชื่อในคำขอที่ยังแก้ไขได้ ${fmtNum(saved.updatedClaims)} รายการ`
+      : "บันทึกชื่อแล้ว";
+    msg.classList.add("ok");
+    if (typeof loadClaims === "function") loadClaims();
+  } catch (e) {
+    msg.textContent = e.message;
+    msg.classList.add("err");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+// ชื่อที่แสดงบนแถบด้านบน + แถบแจ้งเตือนถ้ายังไม่ได้ตั้งชื่อ (ใช้ textContent ไม่ใส่ HTML)
+document.addEventListener("profile-updated", (e) => {
+  const name = (e.detail && e.detail.displayName) || "";
+  $("profileBanner").hidden = !ME || !!name;
+  const label = document.querySelector("#userBox .user-email");
+  if (label && ME) {
+    label.textContent = name || ME.email || "";
+    label.title = name ? `${name} (${ME.email || ""})` : ME.email || "";
+  }
+});
+document.addEventListener("auth-ready", () => { if (ME) loadMyProfile(); });
+
+// เปิดการตั้งค่า (ปุ่มเฟือง / เมนู "บัญชีรับเงิน") แล้วโหลดข้อมูลล่าสุดทุกครั้ง
+onDialogOpen.settingsDlg = () => {
+  $("profileMsg").textContent = "";
+  $("bankMsg").textContent = "";
+  loadMyProfile();
+  loadMyBank();
+};
 
 //filter try
 let filterMasters = {

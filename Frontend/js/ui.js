@@ -16,7 +16,8 @@
   const MON_SHORT = ["ม.ค.", "ก.พ.", "มี.ค.", "เม.ย.", "พ.ค.", "มิ.ย.", "ก.ค.", "ส.ค.", "ก.ย.", "ต.ค.", "พ.ย.", "ธ.ค."];
   const MON_FULL = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน", "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
 
-  const fmt = (n) => Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const FMT2 = { minimumFractionDigits: 2, maximumFractionDigits: 2 };
+  const fmt = (n) => (typeof fmtNum === "function" ? fmtNum(n, FMT2) : Number(n).toLocaleString("th-TH-u-nu-latn", FMT2));
   const setText = (id, t) => { const el = $(id); if (el) el.textContent = t; };
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
@@ -205,13 +206,20 @@
 
   document.addEventListener("auth-ready", () => { try { renderGreeting(); schedule(); } catch (e) { console.warn("ui.js:", e); } });
 
+  document.addEventListener("profile-updated", (e) => {   // app.js ส่งอีเวนต์นี้หลังโหลด/บันทึกชื่อที่แสดง
+    try {
+      const name = e.detail && e.detail.displayName;
+      if (name) setText("dashName", name); else renderGreeting();
+    } catch (err) { console.warn("ui.js:", err); }
+  });
+
   document.addEventListener("bank-updated", (e) => {      // app.js ส่งอีเวนต์นี้หลังโหลด/บันทึกบัญชี
     try {
       const b = e.detail;
       const ok = !!(b && b.registered);
       setText("dashBankCode", ok ? b.bankCode : "ยังไม่ได้บันทึกบัญชีรับเงิน");
       setText("dashBankMask", ok ? b.accountMask : "—");
-      setText("dashBankName", ok ? b.accountName : "เพิ่มบัญชีได้ที่เมนู บัญชีรับเงิน");
+      setText("dashBankName", ok ? b.accountName : "เพิ่มบัญชีได้ที่ การตั้งค่า");
     } catch (err) { console.warn("ui.js:", err); }
   });
 

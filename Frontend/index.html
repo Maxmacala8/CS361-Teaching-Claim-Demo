@@ -26,11 +26,11 @@
       <a href="#review" data-roles="Officer Approver" hidden>ตรวจสอบ/อนุมัติ</a>
       <a href="#claim" data-roles="Teacher TA" hidden>ยื่นคำขอ</a>
       <a href="#claims" data-roles="Teacher TA Officer Approver Admin Administrators" hidden>รายการคำขอ</a>
-      <a href="#bank" data-roles="Teacher TA" hidden>บัญชีรับเงิน</a>
+      <a href="#bank" data-roles="Teacher TA" hidden data-dialog="settingsDlg" aria-haspopup="dialog">บัญชีรับเงิน</a>
       <span class="nav-sep" aria-hidden="true"></span>
       <a href="#rates">อัตรา</a>
       <a href="#rules">เกณฑ์</a>
-      <a href="#process">ขั้นตอน</a>
+      <a href="#process" data-dialog="processDlg" aria-haspopup="dialog">ขั้นตอน</a>
       <a href="#documents">เอกสาร</a>
     </nav>
     <div id="userBox"></div>
@@ -39,11 +39,17 @@
 
 <main id="main">
 
+  <!-- แสดงเมื่อล็อกอินแล้วแต่ยังไม่ได้ตั้งชื่อที่แสดง (app.js) -->
+  <div id="profileBanner" class="profile-banner" role="status" hidden>
+    <span>ยังไม่ได้ตั้งชื่อที่แสดง คอลัมน์ "ผู้ขอ" จะแสดงอีเมลแทนชื่อ</span>
+    <button type="button" class="btn small" data-dialog="settingsDlg" aria-haspopup="dialog">ตั้งชื่อที่แสดงในการตั้งค่า</button>
+  </div>
+
   <section class="hero wrap" id="intro">
     <p class="eyebrow">ประกาศและระเบียบที่เกี่ยวข้องของศูนย์ลำปาง</p>
     <h1>หลักเกณฑ์และอัตราการจ่ายเงินค่าตอบแทนการสอน</h1>
     <p class="hero-lede">
-      สรุปข้อมูลตามระเบียบมหาวิทยาลัยธรรมศาสตร์ ว่าด้วยหลักเกณฑ์และอัตราการจ่ายเงินค่าตอบแทนแก่บุคลากรทางการศึกษาของศูนย์ลำปาง พ.ศ. ๒๕๕๑ และระเบียบกระทรวงการคลัง พ.ศ. ๒๕๕๑ เข้าสู่ระบบเพื่อยื่นคำขอ ตรวจสอบ และอนุมัติตามสิทธิ์ของแต่ละบทบาท
+      สรุปข้อมูลตามระเบียบมหาวิทยาลัยธรรมศาสตร์ ว่าด้วยหลักเกณฑ์และอัตราการจ่ายเงินค่าตอบแทนแก่บุคลากรทางการศึกษาของศูนย์ลำปาง พ.ศ. 2551 และระเบียบกระทรวงการคลัง พ.ศ. 2551 เข้าสู่ระบบเพื่อยื่นคำขอ ตรวจสอบ และอนุมัติตามสิทธิ์ของแต่ละบทบาท
     </p>
     <div class="hero-actions">
       <button class="btn-pill big" type="button" onclick="login()">เข้าสู่ระบบเพื่อยื่นคำขอ</button>
@@ -95,7 +101,7 @@
         </div>
         <div class="card-actions">
           <a class="btn-pill white" href="#claim" data-roles="Teacher TA" hidden>ยื่นคำขอ</a>
-          <a class="btn-pill white" href="#bank" data-roles="Teacher TA" hidden>บัญชีรับเงิน</a>
+          <a class="btn-pill white" href="#bank" data-roles="Teacher TA" hidden data-dialog="settingsDlg" aria-haspopup="dialog">บัญชีรับเงิน</a>
           <a class="btn-pill white" href="#review" data-roles="Officer Approver" hidden>ตรวจสอบ/อนุมัติ</a>
         </div>
       </article>
@@ -219,30 +225,6 @@
     </div>
   </section>
 
-
-
-  <section id="bank" class="section workspace" data-roles="Teacher TA" hidden>
-    <h2>บัญชีรับเงินของฉัน</h2>
-    <p class="section-lede">บันทึกบัญชีปลายทางที่จะรับค่าตอบแทน ระบบเก็บและแสดงเฉพาะเลขแบบปกปิด (เช่น xxx-x-x1234-x) เจ้าหน้าที่การเงินเห็นเฉพาะบัญชีของผู้ขอที่ได้รับอนุมัติ ในการทดสอบให้ใช้เลขจำลองเท่านั้น</p>
-
-    <div class="form-card">
-      <label>รหัสธนาคาร
-        <input id="bankCode" type="text" placeholder="เช่น BANK-A" maxlength="20" autocomplete="off">
-      </label>
-      <label>เลขบัญชี
-        <input id="bankNumber" type="text" inputmode="numeric" placeholder="เช่น xxx-x-x1234-x (เลขจำลอง)" maxlength="20" autocomplete="off">
-      </label>
-      <label>ชื่อบัญชี
-        <input id="bankName" type="text" maxlength="100" autocomplete="off">
-      </label>
-      <p id="bankCurrent" class="estimate">กำลังโหลดข้อมูลบัญชี...</p>
-      <div class="actions">
-        <button id="btnSaveBank" class="btn" type="button">บันทึกบัญชี</button>
-      </div>
-      <p id="bankMsg" class="msg" role="status"></p>
-    </div>
-  </section>
-
   <section id="rates" class="section wrap">
     <h2>ประเภทและอัตราค่าตอบแทน</h2>
     <p class="section-lede">ข้อมูลดึงจากฐานข้อมูลกฎ จึงเพิ่มหรือปรับประเภทค่าตอบแทนได้โดยไม่ต้องแก้โค้ด</p>
@@ -256,17 +238,17 @@
       <article class="type-card">
         <span class="type-tag">กระทรวงการคลัง (ระดับ ป.ตรี)</span>
         <h3>ค่าสอนพิเศษ ปริญญาตรี</h3>
-        <p>อัตราชั่วโมงละ <strong>๔๐๐ บาท</strong></p>
+        <p>อัตราชั่วโมงละ <strong>400 บาท</strong></p>
       </article>
       <article class="type-card">
         <span class="type-tag">กระทรวงการคลัง (ระดับบัณฑิตศึกษา)</span>
         <h3>ค่าสอนพิเศษ บัณฑิตศึกษา</h3>
-        <p>อัตราชั่วโมงละ <strong>๕๔๐ บาท</strong></p>
+        <p>อัตราชั่วโมงละ <strong>540 บาท</strong></p>
       </article>
       <article class="type-card">
         <span class="type-tag">ผู้ทรงคุณวุฒิภายนอก</span>
         <h3>อาจารย์พิเศษภายนอก</h3>
-        <p>มิได้เป็นข้าราชการ/พนักงานรัฐวิสาหกิจ ได้รับเพิ่มอีก <strong>๑ เท่า</strong></p>
+        <p>มิได้เป็นข้าราชการ/พนักงานรัฐวิสาหกิจ ได้รับเพิ่มอีก <strong>1 เท่า</strong></p>
       </article>
     </div>
   </section>
@@ -278,22 +260,89 @@
       <article class="type-card">
         <span class="type-tag">ภาคทฤษฎี</span>
         <h3>การสอนภาคทฤษฎี</h3>
-        <p>การบรรยาย สัมมนา อภิปราย ใน <strong>๑ ชั่วโมง ต้องใช้เวลาสอนไม่น้อยกว่า ๕๐ นาที</strong> ได้รับเงินค่าตอบแทนเท่ากับ <strong>๑ ชั่วโมง</strong></p>
+        <p>การบรรยาย สัมมนา อภิปราย ใน <strong>1 ชั่วโมง ต้องใช้เวลาสอนไม่น้อยกว่า 50 นาที</strong> ได้รับเงินค่าตอบแทนเท่ากับ <strong>1 ชั่วโมง</strong></p>
       </article>
       <article class="type-card">
         <span class="type-tag">ภาคปฏิบัติ</span>
         <h3>การสอนภาคปฏิบัติ</h3>
-        <p>การควบคุมห้องแล็บ/ฝึกงานอย่างใกล้ชิด กำหนดให้การสอนภาคปฏิบัติ <strong>๒ ชั่วโมง คิดเป็นเงินค่าตอบแทนเท่ากับ ๑ ชั่วโมง</strong></p>
+        <p>การควบคุมห้องแล็บ/ฝึกงานอย่างใกล้ชิด กำหนดให้การสอนภาคปฏิบัติ <strong>2 ชั่วโมง คิดเป็นเงินค่าตอบแทนเท่ากับ 1 ชั่วโมง</strong></p>
       </article>
     </div>
     <div class="note-box">
       <h4>ข้อกำหนดเรื่องคาบเวลา</h4>
-      <p>คำว่า <strong>"๑ คาบเวลา"</strong> หมายถึง เวลาที่ปฏิบัติหน้าที่ติดต่อกัน <strong>ไม่น้อยกว่า ๓ ชั่วโมง</strong></p>
+      <p>คำว่า <strong>"1 คาบเวลา"</strong> หมายถึง เวลาที่ปฏิบัติหน้าที่ติดต่อกัน <strong>ไม่น้อยกว่า 3 ชั่วโมง</strong></p>
     </div>
   </section>
 
-  <section id="process" class="section wrap">
-    <h2>ขั้นตอนกระบวนการเบิกจ่าย</h2>
+  <section id="documents" class="section wrap">
+    <h2>เอกสารหลักฐานที่ต้องจัดเตรียม</h2>
+    <p class="section-lede">เอกสารประกอบสำคัญสำหรับการยื่นเรื่องเบิกจ่ายเงินค่าตอบแทน</p>
+    <div class="table-card">
+      <table>
+        <tbody>
+          <tr><td class="bullet">●</td><td><strong>แบบฟอร์มคำขอเบิกเงินค่าตอบแทน</strong> (ระบุรายวิชา, วันที่, ช่วงเวลา และจำนวนชั่วโมง)</td></tr>
+          <tr><td class="bullet">●</td><td><strong>ตารางสอน / ตารางการปฏิบัติงาน</strong> ที่ได้รับอนุมัติจากคณะหรือหน่วยงานต้นสังกัด</td></tr>
+          <tr><td class="bullet">●</td><td><strong>บันทึกเวลาปฏิบัติงาน / ใบลงเวลาสอน</strong> (ระบุเวลาเริ่ม-สิ้นสุดชัดเจน)</td></tr>
+          <tr><td class="bullet">●</td><td><strong>หนังสือเชิญ / คำสั่งแต่งตั้ง</strong> (กรณีผู้บรรยายพิเศษ หรืออาจารย์ที่เดินทางมาปฏิบัติงาน)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- การตั้งค่า (ต้องล็อกอิน): ชื่อที่แสดง + บัญชีรับเงิน (ย้ายมาจาก section#bank เดิม id ทุกตัวเหมือนเดิม) -->
+<dialog id="settingsDlg" class="sheet-dlg settings-dlg" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="dlg-inner">
+    <div class="dlg-head">
+      <h3 id="settingsTitle">การตั้งค่า</h3>
+      <button type="button" class="dlg-close" data-close aria-label="ปิด">&times;</button>
+    </div>
+
+    <section class="settings-part" aria-labelledby="profileTitle">
+      <h4 id="profileTitle">ชื่อที่แสดง</h4>
+      <p class="section-lede">แสดงในคอลัมน์ "ผู้ขอ" ของคำขอที่สร้างหรือแก้ไขหลังจากนี้ คำขอที่ยื่นแล้วยังคงชื่อตอนยื่นไว้</p>
+      <div class="form-card">
+        <label>ชื่อที่แสดง (2–60 ตัวอักษร)
+          <input id="displayName" type="text" minlength="2" maxlength="60" autocomplete="name" placeholder="เช่น อ.สมชาย ใจดี">
+        </label>
+        <div class="actions">
+          <button id="btnSaveProfile" class="btn" type="button">บันทึกชื่อ</button>
+        </div>
+        <p id="profileMsg" class="msg" role="status"></p>
+      </div>
+    </section>
+
+    <section id="bank" class="settings-part" data-roles="Teacher TA" hidden aria-labelledby="bankTitle">
+      <h4 id="bankTitle">บัญชีรับเงินของฉัน</h4>
+      <p class="section-lede">บันทึกบัญชีปลายทางที่จะรับค่าตอบแทน ระบบเก็บและแสดงเฉพาะเลขแบบปกปิด (เช่น xxx-x-x1234-x) เจ้าหน้าที่การเงินเห็นเฉพาะบัญชีของผู้ขอที่ได้รับอนุมัติ ในการทดสอบให้ใช้เลขจำลองเท่านั้น</p>
+      <div class="form-card">
+        <label>รหัสธนาคาร
+          <input id="bankCode" type="text" placeholder="เช่น BANK-A" maxlength="20" autocomplete="off">
+        </label>
+        <label>เลขบัญชี
+          <input id="bankNumber" type="text" inputmode="numeric" placeholder="เช่น xxx-x-x1234-x (เลขจำลอง)" maxlength="20" autocomplete="off">
+        </label>
+        <label>ชื่อบัญชี
+          <input id="bankName" type="text" maxlength="100" autocomplete="off">
+        </label>
+        <p id="bankCurrent" class="estimate">กำลังโหลดข้อมูลบัญชี...</p>
+        <div class="actions">
+          <button id="btnSaveBank" class="btn" type="button">บันทึกบัญชี</button>
+        </div>
+        <p id="bankMsg" class="msg" role="status"></p>
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<!-- ขั้นตอนกระบวนการเบิกจ่าย: เปิดจากแท็บ "ขั้นตอน" บนแถบเมนู -->
+<dialog id="processDlg" class="sheet-dlg" role="dialog" aria-modal="true" aria-labelledby="processTitle">
+  <div class="dlg-inner">
+    <div class="dlg-head">
+      <h3 id="processTitle">ขั้นตอนกระบวนการเบิกจ่าย</h3>
+      <button type="button" class="dlg-close" data-close aria-label="ปิด">&times;</button>
+    </div>
     <p class="section-lede">ภาพรวมลำดับขั้นตอนตั้งแต่เริ่มปฏิบัติงานจนถึงการเบิกจ่ายงบประมาณ</p>
     <ol class="process-list">
       <li>
@@ -325,24 +374,8 @@
         </div>
       </li>
     </ol>
-  </section>
-
-  <section id="documents" class="section wrap">
-    <h2>เอกสารหลักฐานที่ต้องจัดเตรียม</h2>
-    <p class="section-lede">เอกสารประกอบสำคัญสำหรับการยื่นเรื่องเบิกจ่ายเงินค่าตอบแทน</p>
-    <div class="table-card">
-      <table>
-        <tbody>
-          <tr><td class="bullet">●</td><td><strong>แบบฟอร์มคำขอเบิกเงินค่าตอบแทน</strong> (ระบุรายวิชา, วันที่, ช่วงเวลา และจำนวนชั่วโมง)</td></tr>
-          <tr><td class="bullet">●</td><td><strong>ตารางสอน / ตารางการปฏิบัติงาน</strong> ที่ได้รับอนุมัติจากคณะหรือหน่วยงานต้นสังกัด</td></tr>
-          <tr><td class="bullet">●</td><td><strong>บันทึกเวลาปฏิบัติงาน / ใบลงเวลาสอน</strong> (ระบุเวลาเริ่ม-สิ้นสุดชัดเจน)</td></tr>
-          <tr><td class="bullet">●</td><td><strong>หนังสือเชิญ / คำสั่งแต่งตั้ง</strong> (กรณีผู้บรรยายพิเศษ หรืออาจารย์ที่เดินทางมาปฏิบัติงาน)</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-</main>
+  </div>
+</dialog>
 
 <dialog id="histDlg">
   <h3>ประวัติการดำเนินการ</h3>
@@ -379,6 +412,7 @@
   </div>
 </footer>
 
+<script src="js/config.js"></script>
 <script src="js/auth.js"></script>
 <script src="js/app.js"></script>
 <script src="js/review.js"></script>

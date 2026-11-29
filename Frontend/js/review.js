@@ -114,7 +114,7 @@ function applyReviewFilters() {
           <td>${escapeHtml(c.typeName)}</td>
           <td>${escapeHtml(c.course)}</td>
           <td>${escapeHtml(c.term)}</td>
-          <td>${c.hours}</td>
+          <td>${fmtNum(c.hours)}</td>
           <td class="rate">${baht(c.amount)}</td>
           <td>${fileLinks}</td>
           <td>
@@ -146,7 +146,7 @@ async function showHistory(claimId) {
     const rows = await api(`/claims/${claimId}/history`); 
     $("histBody").innerHTML = rows.length
       ? rows.map((h) => `<li><strong>${escapeHtml(ACTION_TH[h.action] || h.action)}</strong> โดย ${escapeHtml(h.actorName)}
-          <small>(${new Date(h.at).toLocaleString("th-TH")})</small>${h.comment ? `<br>เหตุผล: ${escapeHtml(h.comment)}` : ""}</li>`).join("") 
+          <small>(${escapeHtml(fmtDateTime(h.at))})</small>${h.comment ? `<br>เหตุผล: ${escapeHtml(h.comment)}` : ""}</li>`).join("") 
       : "<li>ยังไม่มีประวัติ</li>"; 
     $("histDlg").showModal(); 
   } catch (e) {

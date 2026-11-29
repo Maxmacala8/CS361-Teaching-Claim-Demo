@@ -1,0 +1,37 @@
+== deploy stack=claim-v5-test region=us-east-1 account=678306361168 commit=n/a
+make_bucket: cs361-iac-artifacts-678306361168
+Uploading to claim-v5-test/0eac327c66f3379dcac1de6315cf926f  11469 / 11469.0  (100.00%)
+Successfully packaged artifacts and wrote output template to file infra/out/packaged.yaml.
+Execute the following command to deploy the packaged template
+aws cloudformation deploy --template-file /home/cloudshell-user/v5-iac/infra/out/packaged.yaml --stack-name <YOUR STACK NAME>
+
+Waiting for changeset to be created..
+Waiting for stack create/update to complete
+Successfully created/updated stack - claim-v5-test
+seed claim-v5-test-CompensationTypes: 3 items
+seed claim-v5-test-Terms: 3 items
+== config หน้าเว็บ: infra/out/config-claim-v5-test.js (คัดลอกไป Frontend/js/config.js ถ้าต้องการให้เว็บชี้มาที่ stack นี้)
+// สร้างอัตโนมัติโดย infra/deploy.sh (stack: claim-v5-test) - อย่าแก้ด้วยมือ
+window.APP_CONFIG = {
+  apiBase: "https://2zpcrgm0fj.execute-api.us-east-1.amazonaws.com",
+  cognitoDomain: "https://claim-v5-test-678306361168.auth.us-east-1.amazoncognito.com",
+  clientId: "4t427hqfv1jqhiuap2k28uctrb",
+};
+== outputs
+-----------------------------------------------------------------------------------------------------------------------------------------------
+|                                                               DescribeStacks                                                                |
++-------------------------------------------------+-------------------+-----------------------------------------------------------------------+
+|                   Description                   |     OutputKey     |                              OutputValue                              |
++-------------------------------------------------+-------------------+-----------------------------------------------------------------------+
+|                                                 |  UserPoolClientId |  4t427hqfv1jqhiuap2k28uctrb                                           |
+|                                                 |  FunctionName     |  claim-v5-test-claim-api                                              |
+|  Base URL ??? API (????? Frontend/js/config.js) |  ApiUrl           |  https://2zpcrgm0fj.execute-api.us-east-1.amazonaws.com               |
+|                                                 |  UserPoolId       |  us-east-1_M8RCPoTiF                                                  |
+|                                                 |  ClaimsTableName  |  claim-v5-test-Claims                                                 |
+|                                                 |  HistoryTableName |  claim-v5-test-ClaimHistory                                           |
+|                                                 |  FilesBucketName  |  claim-v5-test-files-678306361168                                     |
+|                                                 |  TermsTableName   |  claim-v5-test-Terms                                                  |
+|                                                 |  TypesTableName   |  claim-v5-test-CompensationTypes                                      |
+|                                                 |  CognitoDomain    |  https://claim-v5-test-678306361168.auth.us-east-1.amazoncognito.com  |
++-------------------------------------------------+-------------------+-----------------------------------------------------------------------+
+== เสร็จใน 82 วินาที  log: infra/logs/deploy-claim-v5-test-20261128T165024Z.log

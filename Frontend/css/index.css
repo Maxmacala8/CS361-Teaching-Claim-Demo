@@ -19,6 +19,7 @@
   --r-xl: 28px;
   --r-l: 20px;
   --r-m: 14px;
+  --header-h: 96px;         /* ความสูงแถบเมนูที่ติดด้านบน ใช้กับ scroll-margin-top */
   --sans: "Inter Tight", "Anuphan", "Noto Sans Thai", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -26,7 +27,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html { scroll-behavior: smooth; }
+
+/* ลิงก์ในเมนูกระโดดมาแล้วหัวข้อไม่ถูกแถบเมนูบัง */
+main [id] { scroll-margin-top: calc(var(--header-h) + 12px); }
 
 body {
   margin: 0;
@@ -58,7 +62,20 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ===== Header: โลโก้ + เมนูแคปซูล + กล่องผู้ใช้ ===== */
-.site-header { padding: 22px 0 8px; }
+/* แถบเมนูติดด้านบนตลอด: พื้นทึบเกือบเต็ม (ไม่มี blur ก็ไม่ซ้อน) + blur ถ้าเบราว์เซอร์รองรับ */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  padding: 14px 0 10px;
+  background: rgba(245, 242, 241, 0.97);
+  border-bottom: 1px solid var(--line);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: rgba(245, 242, 241, 0.82);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+}
 
 .header-inner { display: flex; align-items: center; gap: 20px; }
 
@@ -415,6 +432,45 @@ dialog { width: min(540px, 92vw); padding: 28px; border: none; border-radius: va
 dialog::backdrop { background: rgba(40, 0, 0, 0.55); }
 dialog h3 { margin-bottom: 16px; font-size: 20px; font-weight: 500; }
 
+/* ล็อก scroll ของหน้าระหว่างที่ modal เปิดอยู่ */
+body:has(dialog[open]) { overflow: hidden; }
+
+/* modal แบบแผ่น (ขั้นตอน / การตั้งค่า): padding อยู่ด้านใน เพื่อให้คลิกพื้นหลังแยกจากเนื้อหาได้ */
+dialog.sheet-dlg {
+  width: min(880px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--ground);
+}
+.dlg-inner { padding: 28px; }
+.dlg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 4px; }
+.dlg-head h3 { margin: 4px 0 0; font-size: 22px; }
+.dlg-close {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px;
+  background: var(--paper); border: 0; border-radius: 50%;
+  font-family: inherit; font-size: 24px; line-height: 1; color: var(--ink); cursor: pointer;
+}
+.dlg-close:hover { background: #f1ecea; }
+#processDlg .process-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* แถบแจ้งเตือนให้ตั้งชื่อที่แสดง */
+.profile-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px;
+  width: min(1176px, calc(100% - 64px)); margin: 16px auto 0; padding: 10px 10px 10px 20px;
+  background: #fdeee4; border-radius: var(--r-l); font-size: 14px; color: #5b4a43;
+}
+
+/* การตั้งค่า */
+dialog.settings-dlg { width: min(640px, calc(100vw - 32px)); }
+.settings-part { margin-top: 16px; padding: 22px; background: var(--paper); border-radius: var(--r-l); }
+.settings-part h4 { margin-bottom: 4px; font-size: 17px; font-weight: 600; }
+.settings-part .section-lede { margin-bottom: 14px; font-size: 13.5px; }
+.gear-btn { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--ink); }
+.gear-btn svg { width: 20px; height: 20px; }
+
 #histBody { max-height: 55vh; margin: 0 0 20px; padding: 0; overflow-y: auto; list-style: none; }
 #histBody li { padding: 8px 0 12px 16px; border-left: 3px solid #e8a27c; font-size: 14px; }
 #histBody small { color: var(--muted); }
@@ -536,6 +592,7 @@ dialog h3 { margin-bottom: 16px; font-size: 20px; font-weight: 500; }
 }
 
 @media (max-width: 1180px) {
+  :root { --header-h: 140px; }
   .header-inner { flex-wrap: wrap; row-gap: 12px; }
   .pill-nav { order: 3; flex: 0 0 100%; max-width: 100%; }
   .user-email { display: none; }                 /* เหลือกลุ่มกับปุ่มออกจากระบบ (ดูอีเมลได้จาก title) */
@@ -544,6 +601,8 @@ dialog h3 { margin-bottom: 16px; font-size: 20px; font-weight: 500; }
 }
 
 @media (max-width: 640px) {
+  :root { --header-h: 132px; }
+  .site-header { padding: 10px 0 8px; }
   .wrap { padding: 0 16px; }
   .hero { padding: 40px 16px 24px; }
   .section { padding: 32px 16px; }
@@ -555,6 +614,10 @@ dialog h3 { margin-bottom: 16px; font-size: 20px; font-weight: 500; }
   .bars, .months { gap: 3px; }
   .months span { font-size: 10.5px; }
   .process-list { grid-template-columns: 1fr; }
+  #processDlg .process-list { grid-template-columns: minmax(0, 1fr); }
+  .dlg-inner { padding: 20px 16px; }
+  .settings-part { padding: 18px 14px; }
+  .profile-banner { width: calc(100% - 24px); padding: 10px 12px 10px 16px; }
   .user-chip { display: none; }
 }
 
