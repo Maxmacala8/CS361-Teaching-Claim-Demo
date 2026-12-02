@@ -1,0 +1,15 @@
+== smoke test stack=claim-v6-test api=https://4p9tucskle.execute-api.us-east-1.amazonaws.com
+PASS  GET /types (public) (200)
+PASS  /types มี 3 ประเภท (3)
+PASS  GET /terms (public) (200)
+PASS  GET /claims ไม่มี token (401)
+PASS  GET /claims token ปลอม (401)
+PASS  ล็อกอิน Cognito ได้ token (ok)
+PASS  GET /claims มี token (200)
+PASS  POST /claims บันทึกร่าง (201)
+PASS  คำนวณยอดฝั่ง server (2 ชม. x 400) (800)
+PASS  GET history ของเจ้าของ (200)
+PASS  BOLA: คนอื่นดู history ไม่ได้ (404)
+PASS  BOLA: คนอื่นลบไม่ได้ (404)
+PASS  เจ้าของลบร่างได้ (200)
+== ผล: PASS 13 / FAIL 0   log: infra/logs/smoke-claim-v6-test-20261202T111917Z.log

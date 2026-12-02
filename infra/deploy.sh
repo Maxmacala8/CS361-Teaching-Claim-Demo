@@ -27,6 +27,7 @@ aws cloudformation package --region "$REGION" \
   --output-template-file infra/out/packaged.yaml
 
 PARAMS=("LabRoleArn=$ROLE_ARN")
+[[ -n "${VALIDATION_MODE:-}" ]] && PARAMS+=("ValidationMode=$VALIDATION_MODE")
 [[ -n "${ALLOWED_ORIGINS:-}" ]] && PARAMS+=("AllowedOrigins=$ALLOWED_ORIGINS")
 [[ -n "${CALLBACK_URLS:-}" ]] && PARAMS+=("CallbackUrls=$CALLBACK_URLS")
 [[ -n "${PASSWORD_AUTH:-}" ]] && PARAMS+=("EnablePasswordAuth=$PASSWORD_AUTH")

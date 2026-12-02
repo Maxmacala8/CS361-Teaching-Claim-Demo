@@ -1,0 +1,50 @@
+{
+  "stack": "claim-v6-test",
+  "term": "2/2569",
+  "claimId": "abd28da0-6ac5-4bc7-a1ff-115d88945390",
+  "fileKey": "uploads/d458c438-f091-7074-da1c-9e6e623b7685/ba6d72e9-d5ee-484b-9c48-1630cfb54ed4-v6-test.txt",
+  "checks": [
+    {
+      "case": "get presigned upload URL",
+      "passed": true,
+      "actual": 200
+    },
+    {
+      "case": "upload synthetic attachment to S3",
+      "passed": true,
+      "actual": 200
+    },
+    {
+      "case": "real POST /claims SUBMITTED",
+      "passed": true,
+      "actual": 201
+    },
+    {
+      "case": "server amount = 800",
+      "passed": true,
+      "actual": 800
+    },
+    {
+      "case": "claim persisted in DynamoDB",
+      "passed": true,
+      "actual": {
+        "S": "SUBMITTED"
+      }
+    },
+    {
+      "case": "SUBMIT history exists",
+      "passed": true,
+      "actual": 200
+    },
+    {
+      "case": "submitted claim visible in GSI",
+      "passed": true,
+      "actual": true
+    },
+    {
+      "case": "duplicate rejected after GSI propagation",
+      "passed": true,
+      "actual": 409
+    }
+  ]
+}

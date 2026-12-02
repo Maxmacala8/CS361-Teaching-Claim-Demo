@@ -1,0 +1,1655 @@
+{
+  "stack": "claim-v6-test",
+  "region": "us-east-1",
+  "mode": "baseline",
+  "count": 1000,
+  "runs": 50,
+  "warmup": 5,
+  "memory_mb": 128,
+  "runtime": "nodejs24.x",
+  "architecture": [
+    "x86_64"
+  ],
+  "timestamp": "2026-12-02T11:01:15.586472+00:00",
+  "checks": [
+    {
+      "case": "valid",
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    },
+    {
+      "case": "duplicate",
+      "status": 409,
+      "body": {
+        "message": "คำขอซ้ำ: เคยยื่นรายการนี้แล้ว (ประเภท/วิชา/วันที่ตรงกัน)"
+      }
+    },
+    {
+      "case": "daily_limit",
+      "status": 400,
+      "body": {
+        "message": "ชั่วโมงรวมของวันนี้เกินเกณฑ์ (เบิกไปแล้ว 6 + 3 เกิน 8 ชม./วัน)"
+      }
+    },
+    {
+      "case": "missing_docs",
+      "status": 400,
+      "body": {
+        "message": "กรุณาแนบเอกสารประกอบก่อนยื่นคำขอ"
+      }
+    },
+    {
+      "case": "different_course_same_day",
+      "status": 200,
+      "body": {
+        "ok": true
+      }
+    }
+  ],
+  "raw": [
+    {
+      "sample": 1,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 802.68
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 542.518
+        }
+      ],
+      "report": "REPORT RequestId: 2d33d783-c642-41c3-b96c-ed3532d4eb04\tDuration: 1867.69 ms\tBilled Duration: 1868 ms"
+    },
+    {
+      "sample": 2,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1057.454
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 600.369
+        }
+      ],
+      "report": "REPORT RequestId: efaa926e-2ae5-4dcc-b01c-f8921a2277a0\tDuration: 2241.11 ms\tBilled Duration: 2242 ms"
+    },
+    {
+      "sample": 3,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 761.903
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 599.363
+        }
+      ],
+      "report": "REPORT RequestId: 088bef49-6433-4a0e-aad7-b7b12804bcb0\tDuration: 1586.90 ms\tBilled Duration: 1587 ms"
+    },
+    {
+      "sample": 4,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 879.981
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1221.194
+        }
+      ],
+      "report": "REPORT RequestId: 47c3497a-168f-41d3-8454-a90f1368c29a\tDuration: 2607.55 ms\tBilled Duration: 2608 ms"
+    },
+    {
+      "sample": 5,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 801.75
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1178.451
+        }
+      ],
+      "report": "REPORT RequestId: c4b65390-f695-419d-a7f1-cb197d4b970b\tDuration: 2064.57 ms\tBilled Duration: 2065 ms"
+    },
+    {
+      "sample": 6,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 700.927
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1180.508
+        }
+      ],
+      "report": "REPORT RequestId: b32c9181-5145-4df4-9377-5d79c7271e06\tDuration: 1988.26 ms\tBilled Duration: 1989 ms"
+    },
+    {
+      "sample": 7,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 682.823
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 582.657
+        }
+      ],
+      "report": "REPORT RequestId: 53175e03-0580-4eb4-9014-13387af87aa4\tDuration: 1426.99 ms\tBilled Duration: 1427 ms"
+    },
+    {
+      "sample": 8,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 921.814
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1497.926
+        }
+      ],
+      "report": "REPORT RequestId: 208363ca-8f47-4633-a899-70ddade57f63\tDuration: 2809.73 ms\tBilled Duration: 2810 ms"
+    },
+    {
+      "sample": 9,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 702.125
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 619.547
+        }
+      ],
+      "report": "REPORT RequestId: 9b2b1d07-23b2-405a-b80c-dafc72ec22a1\tDuration: 1426.12 ms\tBilled Duration: 1427 ms"
+    },
+    {
+      "sample": 10,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 861.631
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 578.851
+        }
+      ],
+      "report": "REPORT RequestId: ab2cfa27-220f-4c68-a9e4-fb2ebcd471ea\tDuration: 1976.13 ms\tBilled Duration: 1977 ms"
+    },
+    {
+      "sample": 11,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 782.145
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1239.333
+        }
+      ],
+      "report": "REPORT RequestId: 63bfa011-71b6-4954-a1f9-52d73f94454b\tDuration: 2469.20 ms\tBilled Duration: 2470 ms"
+    },
+    {
+      "sample": 12,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 602.294
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 579.047
+        }
+      ],
+      "report": "REPORT RequestId: f3400835-42a0-4e60-b5ac-a0af4f9d97a3\tDuration: 1292.65 ms\tBilled Duration: 1293 ms"
+    },
+    {
+      "sample": 13,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1161.685
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 739.915
+        }
+      ],
+      "report": "REPORT RequestId: acc3ecd2-01dd-45d7-a0d1-629f4d959772\tDuration: 2003.76 ms\tBilled Duration: 2004 ms"
+    },
+    {
+      "sample": 14,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1161.387
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 660.422
+        }
+      ],
+      "report": "REPORT RequestId: 0b455534-34af-4673-b770-596c8bc15e8d\tDuration: 1955.94 ms\tBilled Duration: 1956 ms"
+    },
+    {
+      "sample": 15,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1200.971
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 819.39
+        }
+      ],
+      "report": "REPORT RequestId: af2a8f10-2779-4c31-8229-dab909a1ccf9\tDuration: 2113.34 ms\tBilled Duration: 2114 ms"
+    },
+    {
+      "sample": 16,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1221.119
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 740.94
+        }
+      ],
+      "report": "REPORT RequestId: 5aefec92-1eee-4f19-be84-c32357f0a199\tDuration: 2089.87 ms\tBilled Duration: 2090 ms"
+    },
+    {
+      "sample": 17,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1199.751
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 680.309
+        }
+      ],
+      "report": "REPORT RequestId: aaec64d1-2dab-4ec7-9672-0ac7aae6901b\tDuration: 1963.80 ms\tBilled Duration: 1964 ms"
+    },
+    {
+      "sample": 18,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1318.619
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 681.299
+        }
+      ],
+      "report": "REPORT RequestId: 606f8757-71bb-4378-ae39-0626cc6e8286\tDuration: 2110.29 ms\tBilled Duration: 2111 ms"
+    },
+    {
+      "sample": 19,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1421.792
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 663.057
+        }
+      ],
+      "report": "REPORT RequestId: 5e024c19-b8e7-471b-bc4b-1ea20510b529\tDuration: 2222.25 ms\tBilled Duration: 2223 ms"
+    },
+    {
+      "sample": 20,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1301.157
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 699.659
+        }
+      ],
+      "report": "REPORT RequestId: 34bf6db4-0aee-4331-bcb0-c455f5b5feaf\tDuration: 2106.02 ms\tBilled Duration: 2107 ms"
+    },
+    {
+      "sample": 21,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 561.964
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1158.897
+        }
+      ],
+      "report": "REPORT RequestId: c6cb8e22-9c1d-4a1d-acbc-ddfa6987bd56\tDuration: 1807.26 ms\tBilled Duration: 1808 ms"
+    },
+    {
+      "sample": 22,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 720.787
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1181.233
+        }
+      ],
+      "report": "REPORT RequestId: affe67ea-4f52-4a7b-afd2-cab04fd7e72f\tDuration: 2006.71 ms\tBilled Duration: 2007 ms"
+    },
+    {
+      "sample": 23,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 701.189
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1200.867
+        }
+      ],
+      "report": "REPORT RequestId: fe2a1f48-7aec-4b66-bee4-0b5cd9e22b19\tDuration: 2055.19 ms\tBilled Duration: 2056 ms"
+    },
+    {
+      "sample": 24,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 619.824
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1479.016
+        }
+      ],
+      "report": "REPORT RequestId: 7c4beb18-3c95-4878-b2e6-3b9b4c7b25cd\tDuration: 2171.29 ms\tBilled Duration: 2172 ms"
+    },
+    {
+      "sample": 25,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 802.757
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1181.871
+        }
+      ],
+      "report": "REPORT RequestId: 8fe92cb7-583e-47d5-a5ff-461123be5884\tDuration: 2149.14 ms\tBilled Duration: 2150 ms"
+    },
+    {
+      "sample": 26,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 741.225
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1219.547
+        }
+      ],
+      "report": "REPORT RequestId: bbb7bb45-7f25-4a61-ac42-e7de76df4c4a\tDuration: 2046.34 ms\tBilled Duration: 2047 ms"
+    },
+    {
+      "sample": 27,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 661.583
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1258.421
+        }
+      ],
+      "report": "REPORT RequestId: be0612d8-d3c7-43d0-9ce5-5dabab2e81ec\tDuration: 1990.98 ms\tBilled Duration: 1991 ms"
+    },
+    {
+      "sample": 28,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 640.607
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1042.173
+        }
+      ],
+      "report": "REPORT RequestId: 6b62e52e-f2b2-4c1c-ad02-5bff641affb9\tDuration: 1892.01 ms\tBilled Duration: 1893 ms"
+    },
+    {
+      "sample": 29,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 756.126
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 562.587
+        }
+      ],
+      "report": "REPORT RequestId: cc721e75-aab6-4b03-b780-91da93ce1776\tDuration: 1390.94 ms\tBilled Duration: 1391 ms"
+    },
+    {
+      "sample": 30,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 741.556
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 579.1
+        }
+      ],
+      "report": "REPORT RequestId: ef56dd61-7a5d-4bcb-947e-4ea3e3fadca7\tDuration: 1850.88 ms\tBilled Duration: 1851 ms"
+    },
+    {
+      "sample": 31,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 802.561
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1261.065
+        }
+      ],
+      "report": "REPORT RequestId: d059df92-b5a9-48c1-a662-ee6d459ec074\tDuration: 2548.84 ms\tBilled Duration: 2549 ms"
+    },
+    {
+      "sample": 32,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 620.745
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1301.358
+        }
+      ],
+      "report": "REPORT RequestId: 200d2656-3c35-4f25-a99a-ca4d88f70600\tDuration: 2010.08 ms\tBilled Duration: 2011 ms"
+    },
+    {
+      "sample": 33,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 640.025
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 562.155
+        }
+      ],
+      "report": "REPORT RequestId: 685874c2-6c2e-4146-adf0-e0d02975daee\tDuration: 1335.07 ms\tBilled Duration: 1336 ms"
+    },
+    {
+      "sample": 34,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 859.374
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1280.901
+        }
+      ],
+      "report": "REPORT RequestId: 736e9dda-5d07-4044-a0a4-87a50bc0b739\tDuration: 2639.91 ms\tBilled Duration: 2640 ms"
+    },
+    {
+      "sample": 35,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 701.316
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1200.916
+        }
+      ],
+      "report": "REPORT RequestId: d2fc9937-a51e-4d1d-95f0-c1203f7e495f\tDuration: 2034.40 ms\tBilled Duration: 2035 ms"
+    },
+    {
+      "sample": 36,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 681.874
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1238.278
+        }
+      ],
+      "report": "REPORT RequestId: 631a0cb2-447d-4a1f-b522-1503270a20f6\tDuration: 2010.22 ms\tBilled Duration: 2011 ms"
+    },
+    {
+      "sample": 37,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 680.819
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1199.758
+        }
+      ],
+      "report": "REPORT RequestId: 49b03774-a9d3-40ea-955b-c4232ce03fa2\tDuration: 1966.15 ms\tBilled Duration: 1967 ms"
+    },
+    {
+      "sample": 38,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 662.504
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 619.437
+        }
+      ],
+      "report": "REPORT RequestId: 8dee7032-0943-499a-b405-b68d90695f60\tDuration: 1367.65 ms\tBilled Duration: 1368 ms"
+    },
+    {
+      "sample": 39,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 742.016
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 579.073
+        }
+      ],
+      "report": "REPORT RequestId: de59f756-36dc-477a-87b9-0b4cf223c4e8\tDuration: 1849.89 ms\tBilled Duration: 1850 ms"
+    },
+    {
+      "sample": 40,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 742.205
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1277.094
+        }
+      ],
+      "report": "REPORT RequestId: d23ff9c2-fc7f-43d2-aa3b-5ed3280286eb\tDuration: 2527.88 ms\tBilled Duration: 2528 ms"
+    },
+    {
+      "sample": 41,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 722.735
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 562.596
+        }
+      ],
+      "report": "REPORT RequestId: 2599a662-e6c5-477b-a625-98ac90b6e309\tDuration: 1410.36 ms\tBilled Duration: 1411 ms"
+    },
+    {
+      "sample": 42,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1060.587
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 682.914
+        }
+      ],
+      "report": "REPORT RequestId: 9e71b3b2-6079-4a45-a44f-3fcce7e8cbd1\tDuration: 2010.19 ms\tBilled Duration: 2011 ms"
+    },
+    {
+      "sample": 43,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1242.521
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 639.876
+        }
+      ],
+      "report": "REPORT RequestId: 4b5cc11b-d4f0-42e8-8ef7-acb135b75df7\tDuration: 1967.26 ms\tBilled Duration: 1968 ms"
+    },
+    {
+      "sample": 44,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1162.635
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 878.555
+        }
+      ],
+      "report": "REPORT RequestId: 30ecb5a1-e880-4948-9998-4f199d10b7b0\tDuration: 2133.53 ms\tBilled Duration: 2134 ms"
+    },
+    {
+      "sample": 45,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 542.291
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1218.648
+        }
+      ],
+      "report": "REPORT RequestId: 484742e2-689b-42b5-9c17-fb7b68ee513d\tDuration: 1854.42 ms\tBilled Duration: 1855 ms"
+    },
+    {
+      "sample": 46,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 620.615
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1279.314
+        }
+      ],
+      "report": "REPORT RequestId: cd472e22-641f-40b1-a5e2-e07e4b0678f5\tDuration: 1972.94 ms\tBilled Duration: 1973 ms"
+    },
+    {
+      "sample": 47,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 661.043
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1160.324
+        }
+      ],
+      "report": "REPORT RequestId: 501dae25-2f10-431e-bc00-f78baacb4435\tDuration: 1938.12 ms\tBilled Duration: 1939 ms"
+    },
+    {
+      "sample": 48,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 701.158
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1200.663
+        }
+      ],
+      "report": "REPORT RequestId: 3ade4fc5-fcd7-44d1-af24-359fcaebf414\tDuration: 2030.94 ms\tBilled Duration: 2031 ms"
+    },
+    {
+      "sample": 49,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 621.231
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 639.037
+        }
+      ],
+      "report": "REPORT RequestId: 68e50cc8-dd5e-44a7-8156-6abf90678810\tDuration: 1326.67 ms\tBilled Duration: 1327 ms"
+    },
+    {
+      "sample": 50,
+      "metrics": [
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 801.597
+        },
+        {
+          "mode": "baseline",
+          "pages": 1,
+          "items": 1000,
+          "rru": 52,
+          "ms": 1298.416
+        }
+      ],
+      "report": "REPORT RequestId: 29221a10-a49a-422b-bbe2-2721ec71f44e\tDuration: 2608.65 ms\tBilled Duration: 2609 ms"
+    }
+  ],
+  "samples": [
+    {
+      "sample": 1,
+      "invoke_ms": 1901.104,
+      "lambda_ms": 1867.69,
+      "billed_ms": 1868,
+      "cold_start": false,
+      "validation_ms": 1345.198,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 2,
+      "invoke_ms": 2278.017,
+      "lambda_ms": 2241.11,
+      "billed_ms": 2242,
+      "cold_start": false,
+      "validation_ms": 1657.823,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 3,
+      "invoke_ms": 1620.273,
+      "lambda_ms": 1586.9,
+      "billed_ms": 1587,
+      "cold_start": false,
+      "validation_ms": 1361.266,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 4,
+      "invoke_ms": 2639.736,
+      "lambda_ms": 2607.55,
+      "billed_ms": 2608,
+      "cold_start": false,
+      "validation_ms": 2101.175,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 5,
+      "invoke_ms": 2099.911,
+      "lambda_ms": 2064.57,
+      "billed_ms": 2065,
+      "cold_start": false,
+      "validation_ms": 1980.201,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 6,
+      "invoke_ms": 2020.922,
+      "lambda_ms": 1988.26,
+      "billed_ms": 1989,
+      "cold_start": false,
+      "validation_ms": 1881.435,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 7,
+      "invoke_ms": 1459.287,
+      "lambda_ms": 1426.99,
+      "billed_ms": 1427,
+      "cold_start": false,
+      "validation_ms": 1265.48,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 8,
+      "invoke_ms": 2839.955,
+      "lambda_ms": 2809.73,
+      "billed_ms": 2810,
+      "cold_start": false,
+      "validation_ms": 2419.74,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 9,
+      "invoke_ms": 1459.726,
+      "lambda_ms": 1426.12,
+      "billed_ms": 1427,
+      "cold_start": false,
+      "validation_ms": 1321.672,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 10,
+      "invoke_ms": 1999.472,
+      "lambda_ms": 1976.13,
+      "billed_ms": 1977,
+      "cold_start": false,
+      "validation_ms": 1440.482,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 11,
+      "invoke_ms": 2500.299,
+      "lambda_ms": 2469.2,
+      "billed_ms": 2470,
+      "cold_start": false,
+      "validation_ms": 2021.478,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 12,
+      "invoke_ms": 1321.042,
+      "lambda_ms": 1292.65,
+      "billed_ms": 1293,
+      "cold_start": false,
+      "validation_ms": 1181.341,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 13,
+      "invoke_ms": 2039.493,
+      "lambda_ms": 2003.76,
+      "billed_ms": 2004,
+      "cold_start": false,
+      "validation_ms": 1901.6,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 14,
+      "invoke_ms": 1979.393,
+      "lambda_ms": 1955.94,
+      "billed_ms": 1956,
+      "cold_start": false,
+      "validation_ms": 1821.809,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 15,
+      "invoke_ms": 2140.156,
+      "lambda_ms": 2113.34,
+      "billed_ms": 2114,
+      "cold_start": false,
+      "validation_ms": 2020.361,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 16,
+      "invoke_ms": 2120.951,
+      "lambda_ms": 2089.87,
+      "billed_ms": 2090,
+      "cold_start": false,
+      "validation_ms": 1962.059,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 17,
+      "invoke_ms": 1999.341,
+      "lambda_ms": 1963.8,
+      "billed_ms": 1964,
+      "cold_start": false,
+      "validation_ms": 1880.06,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 18,
+      "invoke_ms": 2139.917,
+      "lambda_ms": 2110.29,
+      "billed_ms": 2111,
+      "cold_start": false,
+      "validation_ms": 1999.918,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 19,
+      "invoke_ms": 2259.865,
+      "lambda_ms": 2222.25,
+      "billed_ms": 2223,
+      "cold_start": false,
+      "validation_ms": 2084.849,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 20,
+      "invoke_ms": 2140.015,
+      "lambda_ms": 2106.02,
+      "billed_ms": 2107,
+      "cold_start": false,
+      "validation_ms": 2000.816,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 21,
+      "invoke_ms": 1841.109,
+      "lambda_ms": 1807.26,
+      "billed_ms": 1808,
+      "cold_start": false,
+      "validation_ms": 1720.861,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 22,
+      "invoke_ms": 2038.149,
+      "lambda_ms": 2006.71,
+      "billed_ms": 2007,
+      "cold_start": false,
+      "validation_ms": 1902.02,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 23,
+      "invoke_ms": 2080.529,
+      "lambda_ms": 2055.19,
+      "billed_ms": 2056,
+      "cold_start": false,
+      "validation_ms": 1902.056,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 24,
+      "invoke_ms": 2200.495,
+      "lambda_ms": 2171.29,
+      "billed_ms": 2172,
+      "cold_start": false,
+      "validation_ms": 2098.84,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 25,
+      "invoke_ms": 2179.569,
+      "lambda_ms": 2149.14,
+      "billed_ms": 2150,
+      "cold_start": false,
+      "validation_ms": 1984.628,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 26,
+      "invoke_ms": 2080.112,
+      "lambda_ms": 2046.34,
+      "billed_ms": 2047,
+      "cold_start": false,
+      "validation_ms": 1960.772,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 27,
+      "invoke_ms": 2019.456,
+      "lambda_ms": 1990.98,
+      "billed_ms": 1991,
+      "cold_start": false,
+      "validation_ms": 1920.004,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 28,
+      "invoke_ms": 1919.195,
+      "lambda_ms": 1892.01,
+      "billed_ms": 1893,
+      "cold_start": false,
+      "validation_ms": 1682.78,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 29,
+      "invoke_ms": 1420.365,
+      "lambda_ms": 1390.94,
+      "billed_ms": 1391,
+      "cold_start": false,
+      "validation_ms": 1318.713,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 30,
+      "invoke_ms": 1879.673,
+      "lambda_ms": 1850.88,
+      "billed_ms": 1851,
+      "cold_start": false,
+      "validation_ms": 1320.656,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 31,
+      "invoke_ms": 2580.254,
+      "lambda_ms": 2548.84,
+      "billed_ms": 2549,
+      "cold_start": false,
+      "validation_ms": 2063.626,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 32,
+      "invoke_ms": 2041.563,
+      "lambda_ms": 2010.08,
+      "billed_ms": 2011,
+      "cold_start": false,
+      "validation_ms": 1922.103,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 33,
+      "invoke_ms": 1359.066,
+      "lambda_ms": 1335.07,
+      "billed_ms": 1336,
+      "cold_start": false,
+      "validation_ms": 1202.18,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 34,
+      "invoke_ms": 2679.018,
+      "lambda_ms": 2639.91,
+      "billed_ms": 2640,
+      "cold_start": false,
+      "validation_ms": 2140.275,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 35,
+      "invoke_ms": 2059.355,
+      "lambda_ms": 2034.4,
+      "billed_ms": 2035,
+      "cold_start": false,
+      "validation_ms": 1902.232,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 36,
+      "invoke_ms": 2040.132,
+      "lambda_ms": 2010.22,
+      "billed_ms": 2011,
+      "cold_start": false,
+      "validation_ms": 1920.152,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 37,
+      "invoke_ms": 2000.386,
+      "lambda_ms": 1966.15,
+      "billed_ms": 1967,
+      "cold_start": false,
+      "validation_ms": 1880.577,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 38,
+      "invoke_ms": 1399.269,
+      "lambda_ms": 1367.65,
+      "billed_ms": 1368,
+      "cold_start": false,
+      "validation_ms": 1281.941,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 39,
+      "invoke_ms": 1880.645,
+      "lambda_ms": 1849.89,
+      "billed_ms": 1850,
+      "cold_start": false,
+      "validation_ms": 1321.089,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 40,
+      "invoke_ms": 2560.14,
+      "lambda_ms": 2527.88,
+      "billed_ms": 2528,
+      "cold_start": false,
+      "validation_ms": 2019.299,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 41,
+      "invoke_ms": 1439.192,
+      "lambda_ms": 1410.36,
+      "billed_ms": 1411,
+      "cold_start": false,
+      "validation_ms": 1285.331,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 42,
+      "invoke_ms": 2041.116,
+      "lambda_ms": 2010.19,
+      "billed_ms": 2011,
+      "cold_start": false,
+      "validation_ms": 1743.501,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 43,
+      "invoke_ms": 1999.247,
+      "lambda_ms": 1967.26,
+      "billed_ms": 1968,
+      "cold_start": false,
+      "validation_ms": 1882.397,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 44,
+      "invoke_ms": 2159.262,
+      "lambda_ms": 2133.53,
+      "billed_ms": 2134,
+      "cold_start": false,
+      "validation_ms": 2041.19,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 45,
+      "invoke_ms": 1879.836,
+      "lambda_ms": 1854.42,
+      "billed_ms": 1855,
+      "cold_start": false,
+      "validation_ms": 1760.939,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 46,
+      "invoke_ms": 2000.343,
+      "lambda_ms": 1972.94,
+      "billed_ms": 1973,
+      "cold_start": false,
+      "validation_ms": 1899.929,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 47,
+      "invoke_ms": 1980.067,
+      "lambda_ms": 1938.12,
+      "billed_ms": 1939,
+      "cold_start": false,
+      "validation_ms": 1821.367,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 48,
+      "invoke_ms": 2060.692,
+      "lambda_ms": 2030.94,
+      "billed_ms": 2031,
+      "cold_start": false,
+      "validation_ms": 1901.821,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 49,
+      "invoke_ms": 1359.035,
+      "lambda_ms": 1326.67,
+      "billed_ms": 1327,
+      "cold_start": false,
+      "validation_ms": 1260.268,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    },
+    {
+      "sample": 50,
+      "invoke_ms": 2639.897,
+      "lambda_ms": 2608.65,
+      "billed_ms": 2609,
+      "cold_start": false,
+      "validation_ms": 2100.013,
+      "logical_queries": 2,
+      "ddb_pages": 2,
+      "items_read": 2000,
+      "validation_rru": 104
+    }
+  ]
+}

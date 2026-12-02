@@ -37,6 +37,7 @@ import { CognitoIdentityProviderClient, ListUsersCommand } from "@aws-sdk/client
 import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import { randomUUID } from "node:crypto";
+import { createValidationReader, dailyHours, hasDuplicate, sessionsOf } from "./claim-validation.mjs";
 
 const db = DynamoDBDocumentClient.from(new DynamoDBClient({}));
 const s3 = new S3Client({});
@@ -56,7 +57,6 @@ const USER_POOL_ID = process.env.USER_POOL_ID || "us-east-1_ey84ylA4I";
 const TERMS = ["1/2569", "2/2569", "ฤดูร้อน/2569"];
 const STATUSES = ["DRAFT", "SUBMITTED"]; // สถานะที่เจ้าของส่งเองได้
 const EDITABLE = ["DRAFT", "RETURNED"];
-const DUP_STATUSES = ["SUBMITTED", "VERIFIED", "APPROVED", "SIGNED_DOCS_RECEIVED", "PAID"]; // ไม่นับ ร่าง/ส่งกลับ/ไม่อนุมัติ
 const DEFAULT_MAX_HOURS = 8;
 const MAX_FILES = 5;
 const ALLOWED_EXT = [
@@ -196,7 +196,6 @@ const roundOf = (date) => {
   const [y, m] = String(date).split("-").map(Number);
   return `${MONTHS[m - 1]}-${y + 543}`;
 };
-const sessionsOf = (c) => (Array.isArray(c.sessions) && c.sessions.length ? c.sessions : [c.date]);
 
 // ---------- GET /claims ----------
 async function listClaims(user, qs = {}) {
@@ -269,12 +268,11 @@ async function saveClaim(event, user) {
     throw new HttpError(400, `ชั่วโมงเกินเกณฑ์ ประเภทนี้เบิกได้ไม่เกิน ${maxHours} ชั่วโมงต่อวัน`);
 
   // รวมชั่วโมงทุกคำขอของวันเดียวกัน ประเภทเดียวกัน ต้องไม่เกินเพดาน
-  const COUNTED = ["SUBMITTED", "VERIFIED", "APPROVED", "SIGNED_DOCS_RECEIVED", "PAID"];
-  const sameDay = (await queryClaims({ term: b.term })).filter(
-    (c) => c.claimId !== b.claimId && c.ownerSub === user.sub &&
-           c.typeId === b.typeId && sessionsOf(c).includes(b.date) && COUNTED.includes(c.status)
-  );
-  const already = sameDay.reduce((sum, c) => sum + Number(c.hours) / sessionsOf(c).length, 0);
+  const readValidationClaims = createValidationReader({
+    query: (input) => db.send(new QueryCommand(input)), table: CLAIMS_TABLE,
+    term: b.term, ownerSub: user.sub, mode: process.env.VALIDATION_MODE || "baseline",
+  });
+  const already = dailyHours(await readValidationClaims(), b, user.sub);
   if (already + hours > maxHours)
     throw new HttpError(400, `ชั่วโมงรวมของวันนี้เกินเกณฑ์ (เบิกไปแล้ว ${already} + ${hours} เกิน ${maxHours} ชม./วัน)`);
 
@@ -287,16 +285,7 @@ async function saveClaim(event, user) {
     if ((t.requiredDocs || []).length > 0 && attachments.length === 0)
       throw new HttpError(400, "กรุณาแนบเอกสารประกอบก่อนยื่นคำขอ");
 
-    const sameTerm = await queryClaims({ term: b.term });
-    const dup = sameTerm.find(
-      (c) =>
-        c.claimId !== b.claimId &&
-        c.ownerSub === user.sub &&
-        DUP_STATUSES.includes(c.status) &&
-        c.typeId === b.typeId &&
-        c.course === course &&
-        sessionsOf(c).includes(b.date)
-    );
+    const dup = hasDuplicate(await readValidationClaims(), b, user.sub, course);
     if (dup) throw new HttpError(409, "คำขอซ้ำ: เคยยื่นรายการนี้แล้ว (ประเภท/วิชา/วันที่ตรงกัน)");
   }
 

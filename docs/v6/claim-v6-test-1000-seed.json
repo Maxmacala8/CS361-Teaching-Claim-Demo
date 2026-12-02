@@ -1,0 +1,11 @@
+{
+  "stack": "claim-v6-test",
+  "count": 1000,
+  "owner_rows": 10,
+  "seed_write_units": {
+    "term-index": 1000.0,
+    "owner-term-index": 1000.0,
+    "base": 1000.0
+  },
+  "retries": 0
+}

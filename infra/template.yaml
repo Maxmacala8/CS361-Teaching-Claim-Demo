@@ -1,11 +1,16 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
 Description: >
-  CS361 กลุ่ม 13 - ระบบเบิกค่าตอบแทนการสอน (V5 Infrastructure as Code)
+  CS361 กลุ่ม 13 - ระบบเบิกค่าตอบแทนการสอน (V6 Performance & Cost)
   สร้างทั้งระบบใหม่ได้จากไฟล์นี้: Cognito + API Gateway HTTP API + Lambda + DynamoDB + S3
   ชื่อทุก resource ขึ้นต้นด้วยชื่อ stack จึง deploy ซ้ำหลายชุดในบัญชีเดียวกันได้ไม่ชนกัน
 
 Parameters:
+  ValidationMode:
+    Type: String
+    Default: baseline
+    AllowedValues: [baseline, optimized]
+    Description: V6 validation query strategy (baseline for rollback)
   LabRoleArn:
     Type: String
     Description: ARN ของ LabRole (Learner Lab สร้าง IAM role เองไม่ได้ ต้องใช้ role นี้)
@@ -43,6 +48,7 @@ Resources:
       AttributeDefinitions:
         - { AttributeName: claimId, AttributeType: S }
         - { AttributeName: term, AttributeType: S }
+        - { AttributeName: ownerSub, AttributeType: S }
       KeySchema:
         - { AttributeName: claimId, KeyType: HASH }
       GlobalSecondaryIndexes:
@@ -50,6 +56,13 @@ Resources:
           KeySchema:
             - { AttributeName: term, KeyType: HASH }
           Projection: { ProjectionType: ALL }
+        - IndexName: owner-term-index
+          KeySchema:
+            - { AttributeName: ownerSub, KeyType: HASH }
+            - { AttributeName: term, KeyType: RANGE }
+          Projection:
+            ProjectionType: INCLUDE
+            NonKeyAttributes: [typeId, course, date, sessions, status, hours, createdAt]
 
   ClaimHistoryTable:
     Type: AWS::DynamoDB::Table
@@ -238,6 +251,7 @@ Resources:
       Role: !Ref LabRoleArn
       Environment:
         Variables:
+          VALIDATION_MODE: !Ref ValidationMode
           CLAIMS_TABLE: !Ref ClaimsTable
           HISTORY_TABLE: !Ref ClaimHistoryTable
           TYPES_TABLE: !Ref CompensationTypesTable

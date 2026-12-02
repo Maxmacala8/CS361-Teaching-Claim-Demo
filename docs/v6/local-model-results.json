@@ -1,0 +1,59 @@
+{
+  "source": "Local mocked query; no AWS latency or RRU measured. Mock page size=100 records.",
+  "results": [
+    {
+      "term_rows": 100,
+      "owner_rows": 10,
+      "mode": "baseline",
+      "logical_queries": 2,
+      "items_read": 200,
+      "mock_pages": 2,
+      "validation": "pass"
+    },
+    {
+      "term_rows": 100,
+      "owner_rows": 10,
+      "mode": "optimized",
+      "logical_queries": 1,
+      "items_read": 10,
+      "mock_pages": 1,
+      "validation": "pass"
+    },
+    {
+      "term_rows": 1000,
+      "owner_rows": 10,
+      "mode": "baseline",
+      "logical_queries": 2,
+      "items_read": 2000,
+      "mock_pages": 20,
+      "validation": "pass"
+    },
+    {
+      "term_rows": 1000,
+      "owner_rows": 10,
+      "mode": "optimized",
+      "logical_queries": 1,
+      "items_read": 10,
+      "mock_pages": 1,
+      "validation": "pass"
+    },
+    {
+      "term_rows": 10000,
+      "owner_rows": 10,
+      "mode": "baseline",
+      "logical_queries": 2,
+      "items_read": 20000,
+      "mock_pages": 200,
+      "validation": "pass"
+    },
+    {
+      "term_rows": 10000,
+      "owner_rows": 10,
+      "mode": "optimized",
+      "logical_queries": 1,
+      "items_read": 10,
+      "mock_pages": 1,
+      "validation": "pass"
+    }
+  ]
+}

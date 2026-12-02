@@ -1,0 +1,71 @@
+{
+  "cold_samples": {
+    "before": 0,
+    "after": 0,
+    "reduction_pct": null
+  },
+  "warm_samples": {
+    "before": 50,
+    "after": 50,
+    "reduction_pct": null
+  },
+  "invoke_ms_p50": {
+    "before": 2038.821,
+    "after": 138.619,
+    "reduction_pct": 93.2
+  },
+  "invoke_ms_p95": {
+    "before": 2639.897,
+    "after": 180.512,
+    "reduction_pct": 93.16
+  },
+  "lambda_ms_p50": {
+    "before": 2005.2350000000001,
+    "after": 102.275,
+    "reduction_pct": 94.9
+  },
+  "lambda_ms_p95": {
+    "before": 2608.65,
+    "after": 148.22,
+    "reduction_pct": 94.32
+  },
+  "validation_ms_p50": {
+    "before": 1900.7645,
+    "after": 39.928,
+    "reduction_pct": 97.9
+  },
+  "validation_ms_p95": {
+    "before": 2101.175,
+    "after": 40.353,
+    "reduction_pct": 98.08
+  },
+  "billed_ms_mean": {
+    "before": 1985.02,
+    "after": 103.88,
+    "reduction_pct": 94.77
+  },
+  "logical_queries_mean": {
+    "before": 2,
+    "after": 1,
+    "reduction_pct": 50.0
+  },
+  "ddb_pages_mean": {
+    "before": 2,
+    "after": 1,
+    "reduction_pct": 50.0
+  },
+  "items_read_mean": {
+    "before": 2000,
+    "after": 10,
+    "reduction_pct": 99.5
+  },
+  "validation_rru_mean": {
+    "before": 104,
+    "after": 0.5,
+    "reduction_pct": 99.52
+  },
+  "validation_read_cost_per_10000_usd": {
+    "before": 0.13,
+    "after": 0.000625
+  }
+}
