@@ -63,3 +63,13 @@ bash infra/deploy.sh claim-v5-test      # สร้าง/อัปเดต sta
 bash infra/smoke-test.sh claim-v5-test  # ทดสอบ 13 ข้อ
 bash infra/destroy.sh claim-v5-test     # ลบทิ้ง
 ```
+
+## V6: Performance & Cost
+ลดเวลาและต้นทุนการตรวจสอบคำขอเบิกค่าตอบแทนด้วย DynamoDB GSI `owner-term-index` และการใช้ผล Query ร่วมกันภายใน Request เดียว ดูรายละเอียด วิธีทดลอง และหลักฐานที่ [README-V6.md](README-V6.md)
+
+ผล Benchmark บน AWS Learner Lab (1,000 คำขอ): Lambda P95 ลดลง **94.32%**, จำนวนรายการที่อ่านลดลง **99.50%** และต้นทุนการอ่านเฉพาะ Validation ลดลง **99.52%** ตามอัตราราคาที่ใช้ประมาณการ
+
+```bash
+node --test backend/test/claim-validation.test.mjs  # ทดสอบ 4 ข้อ
+python3 infra/v6/benchmark.py compare --stack claim-v6-test --rru-price 0.125  # เปรียบเทียบผลที่บันทึกไว้
+```
