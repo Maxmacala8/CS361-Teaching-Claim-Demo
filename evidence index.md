@@ -14,7 +14,7 @@
 | Evidence ID | รายละเอียดหลักฐาน | ตำแหน่ง / ลิงก์ตรงใน Repository | หัวข้อในรายงาน | สถานะ |
 | :--- | :--- | :--- | :--- | :--- |
 | **[E01]** | แผนภาพสถาปัตยกรรมระบบ V1 – V4 | [`Document/`](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/tree/main/Document) *(ตรวจสอบโฟลเดอร์ `v1` – `v4`)* | หัวข้อ 2, 3 | พร้อมตรวจ |
-| **[E02]** | ผล Load Test เบื้องต้น (Locust 90 requests ไม่มี error, CloudWatch ไม่พบ throttling) | [`infra/`](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/tree/main/docs/v6))* | หัวข้อ 3.1, 5.1 | รอใส่ path ภาพ |
+| **[E02]** | ผล Load Test เบื้องต้น (Locust 90 requests ไม่มี error, CloudWatch ไม่พบ throttling) | [`docs/v6`](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/tree/main/docs/v6))* | หัวข้อ 3.1, 5.1 | รอใส่ path ภาพ |
 | **[E03]** | การจัดการ Transaction (`TransactWriteItems` + `ConditionExpression`) และแก้บั๊กการอ่านข้อมูลเกิน 1 MB (Pagination) | [`backend/index.mjs`](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/blob/main/backend/index.mjs) | หัวข้อ 3.2 (D4), 6.3 | พร้อมตรวจ |
 | **[E04]** | Infrastructure as Code (SAM Template), สคริปต์ Deploy/Test และ ADR-005 | [`infra/`](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/tree/main/infra) และ [`docs/adr/`](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/tree/main/docs/adr) | หัวข้อ 3.2 (D5), 4.1 | พร้อมตรวจ |
 | **[E05]** | หลักฐานการสร้าง Stack ใหม่ `claim-v5-test` สำเร็จภายใน 82 วินาที (Deployment Log & PR #11) | [`infra/logs/deploy-claim-v5-test-20261128T165024Z.log`](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/blob/main/infra/logs/deploy-claim-v5-test-20261128T165024Z.log) / [PR #11](https://github.com/Maxmacala8/CS361-Teaching-Claim-Demo/pull/11) | หัวข้อ 4.3 | พร้อมตรวจ |
